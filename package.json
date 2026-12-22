@@ -1,6 +1,6 @@
 {
   "name": "ha-outdoor-panel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Home Assistant sidebar panel for outside: garden, vegetable garden, greenhouse, chicken coop, beehives, compost, frost, pool, mower and pumps.",
   "private": true,
   "type": "module",

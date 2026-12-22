@@ -35,22 +35,26 @@ const opLounge = (x, y, s) =>
 const opHeatPump = (x, y, s, on) =>
   `<g transform="translate(${x} ${y}) scale(${s})"><rect y="-30" width="44" height="30" rx="3" fill="#eef1f5" stroke="#aab3bf" stroke-width="1.2"/><circle cx="17" cy="-15" r="11.5" fill="#4b5563"/><path d="M17 -15l0 -9a4 4 0 0 1 4 4zM17 -15l9 0a4 4 0 0 1 -4 4zM17 -15l0 9a4 4 0 0 1 -4 -4zM17 -15l-9 0a4 4 0 0 1 4 -4z" fill="#c8d0da"${on ? ' class="op-spin-fan"' : ""}/><path d="M33 -25H40M33 -21H40M33 -17H40" stroke="#aab3bf" stroke-width="1.5"/><circle cx="36" cy="-7" r="2" fill="${on ? "#43c463" : "#9aa3b0"}"/></g>`;
 
+/** The system asks for reduced motion: the CSS animations stop by themselves, the SVG ones must not be drawn. */
+export const opCalm = () => globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") || null;
+
 /** The device of a zone, drawn from its look (see opLook in model.js). `u` makes its gradients' ids its own. */
 const opDevice = (kind, look, u) => {
+  const move = !opCalm()?.matches;
   switch (kind) {
     case "greenhouse":
-      return opNoSky(ghScene({ night: false, vent: look.vent, dry: look.dry, watering: look.watering, animate: look.watering }));
+      return opNoSky(ghScene({ night: false, vent: look.vent, dry: look.dry, watering: look.watering, animate: move && look.watering }));
     case "coop":
-      return opNoSky(ccScene({ night: false, open: look.open, moving: look.moving, eggs: look.eggs, animate: true, uid: u }));
+      return opNoSky(ccScene({ night: false, open: look.open, moving: look.moving, eggs: look.eggs, animate: move, uid: u }));
     case "hives":
-      return opNoSky(bhScene({ night: false, hives: look.hives, bees: !look.night, animate: !look.night, uid: u }));
+      return opNoSky(bhScene({ night: false, hives: look.hives, bees: !look.night, animate: move && !look.night, uid: u }));
     case "compost":
-      return opNoSky(cpScene({ night: false, phase: look.phase, core: look.core, maturity: look.maturity, animate: true, uid: u }));
+      return opNoSky(cpScene({ night: false, phase: look.phase, core: look.core, maturity: look.maturity, animate: move, uid: u }));
     case "garden":
-      return opNoSky(vgScene({ night: false, beds: look.beds, water: look.water, animate: true, uid: u }));
+      return opNoSky(vgScene({ night: false, beds: look.beds, water: look.water, animate: move, uid: u }));
     case "pump":
       // The pump alone: its card's wall, ground and hills are left out
-      return wpScene({ kind: "well", on: look.on, moving: look.on, pressure: look.pressure, night: false })
+      return wpScene({ kind: "well", on: look.on, moving: move && look.on, pressure: look.pressure, night: false })
         .replace(/<rect width="200" height="80"[^>]*>/, "")
         .replace(/<circle cx="30" cy="16"[^>]*>/, "")
         .replace(/<path d="M0 80V62q40-12[^>]*>/, "");

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-22
+
+### Fixes
+- **Reduced motion**: the hens, the bees, the drops, the steam, the coop's door and the pump stay still when the system asks for reduced motion.
+
 ## 1.0.0 - 2026-12-22
 
 ### Features
