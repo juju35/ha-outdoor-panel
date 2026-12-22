@@ -145,7 +145,10 @@ async def test_options_win_over_what_is_found(hass: HomeAssistant, add):
 
 
 def _entries(words):
-    return [e.replace(r"\w*", "") for e in words.pattern.split("(?:", 1)[1].rsplit(")(?!", 1)[0].split("|")]
+    return [
+        e.replace(r"\w*", "").replace(r"\d+", "2")
+        for e in words.pattern.split("(?:", 1)[1].rsplit(")(?!", 1)[0].split("|")
+    ]
 
 
 def test_every_word_that_places_an_entity_is_found():
