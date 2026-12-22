@@ -40,7 +40,7 @@ def _words(*words: str) -> re.Pattern[str]:
     return re.compile(rf"(?<!\w)(?:{'|'.join(parts)})(?!\w)")
 
 
-# The words that name each zone, without accents (see norm)
+# The words that name each zone, without accents (see norm: й is written и)
 NAMES = {
     "greenhouse": _words(
         "greenhouse*",
@@ -124,9 +124,8 @@ NAMES = {
         "kaptar*",
         "ulj",
         "ulu",
-        "úl",
         "strop*",
-        "улей",
+        "улеи",
         "улья",
         "вулик*",
         "кошер*",
@@ -149,8 +148,8 @@ NAMES = {
         "bazen*",
         "plavaln*",
         "peldbasein*",
-        "бассейн*",
-        "басейн*",
+        "бассеин*",
+        "басеин*",
         "базен*",
         "πισιν*",
     ),
@@ -405,7 +404,7 @@ EGGS = _words(
     "vejc*",
     "jajc*",
     "olas",
-    "яйц*",
+    "яиц*",
     "яєц*",
     "јаја",
     "αυγ*",
@@ -530,6 +529,22 @@ PROGRESS = re.compile(r"progress|avancement|fortschritt|progres|voortgang|postep
 NEXT_START = re.compile(r"next start|prochain|nachster|proxim|prossim|volgende|nastepn")
 
 
+def _first_words(*lists: re.Pattern[str]) -> re.Pattern[str]:
+    """The word each entry of these lists starts with, as a whole word of a name."""
+    entries = (e for words in lists for e in words.pattern.split("(?:", 1)[1].rsplit(")(?!", 1)[0].split("|"))
+    return re.compile("|".join(sorted({e.split(" ")[0] for e in entries})))
+
+
+# What places an entity: a name without any of these words belongs to no zone. Asked of each word once, the names of a
+# house being made of the same ones: far quicker than every list over every name.
+CLUES = _first_words(*NAMES.values(), OUTSIDE, PUMP, IRRIGATION)
+
+
+@lru_cache(maxsize=8192)
+def _clue(word: str) -> bool:
+    return CLUES.fullmatch(word) is not None
+
+
 @lru_cache(maxsize=8192)
 def _holds(words: re.Pattern[str], text: str) -> bool:
     """The same for a device or an area, whose entities ask it again and again."""
@@ -554,6 +569,10 @@ class Item:
     def says(self, words: re.Pattern[str]) -> bool:
         """Does its own name, its device's or its area's hold one of these words?"""
         return bool(words.search(self.own)) or _holds(words, self.device) or _holds(words, self.area)
+
+    def placed(self) -> bool:
+        """May one of the lists that place an entity say something of it?"""
+        return any(_clue(word) for text in (self.own, self.device, self.area) for word in text.split())
 
 
 @dataclass(slots=True)
@@ -772,6 +791,8 @@ def async_inventory(hass: HomeAssistant, options: dict[str, Any]) -> dict[str, A
     outside_temperature: str | None = None
 
     for i in items:
+        if i.domain not in ("weather", "lawn_mower") and not i.placed():
+            continue
         battery = i.domain == "sensor" and i.device_class == "battery"
         where = next(
             (k for k in ("greenhouse", "coop", "hives", "compost", "pool") if i.says(NAMES[k])),

@@ -7,6 +7,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.outdoor_panel import discovery
 from custom_components.outdoor_panel.discovery import async_inventory
 
 
@@ -141,3 +142,34 @@ async def test_options_win_over_what_is_found(hass: HomeAssistant, add):
     assert _zone(inv, "coop")["door"] == "switch.relay_3"
     assert _zone(inv, "hives")["hives"] == [{"name": "Scale", "weight": "sensor.scale"}]
     assert _zone(inv, "garden")["soil"] == ["sensor.a1"]
+
+
+def _entries(words):
+    return [e.replace(r"\w*", "") for e in words.pattern.split("(?:", 1)[1].rsplit(")(?!", 1)[0].split("|")]
+
+
+def test_every_word_that_places_an_entity_is_found():
+    for words in (*discovery.NAMES.values(), discovery.OUTSIDE, discovery.PUMP, discovery.IRRIGATION):
+        for entry in _entries(words):
+            for name in (entry, f"The {entry} 2"):
+                own = discovery.norm(name)
+                item = discovery.Item("sensor.a", "sensor", own, "", "", None, "", None, None, "")
+                assert item.says(words), entry
+                assert item.placed(), entry
+
+
+def test_an_ordinary_name_places_nothing():
+    item = discovery.Item("sensor.a", "sensor", "living room lamp power", "plug 3", "kitchen", None, "", None, None, "")
+    assert not item.placed()
+
+
+@pytest.mark.parametrize(
+    ("name", "kind"),
+    [("Бассейн", "pool"), ("Басейн", "pool"), ("Улей", "hives"), ("Piscine", "pool"), ("Bazén", "pool")],
+)
+def test_zones_are_named_as_people_write_them(name, kind):
+    assert discovery.NAMES[kind].search(discovery.norm(name))
+
+
+def test_eggs_in_russian():
+    assert discovery.EGGS.search(discovery.norm("Яйца сегодня"))
