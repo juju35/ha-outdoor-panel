@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Any
 
 from homeassistant.core import HomeAssistant, callback
@@ -20,11 +21,17 @@ from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
 
+# Every entity of the house goes through here at each scan
+ACCENTS = re.compile("[\u0300-\u036f]")
+GAPS = re.compile(r"[\W_]+")
+
 
 def norm(text: str) -> str:
     """Lower case, without accents, words separated by one space (an entity id's underscores too)."""
-    plain = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
-    return re.sub(r"[\W_]+", " ", plain).strip()
+    plain = text.lower()
+    if not plain.isascii():
+        plain = ACCENTS.sub("", unicodedata.normalize("NFD", plain))
+    return GAPS.sub(" ", plain).strip()
 
 
 def _words(*words: str) -> re.Pattern[str]:
@@ -523,6 +530,12 @@ PROGRESS = re.compile(r"progress|avancement|fortschritt|progres|voortgang|postep
 NEXT_START = re.compile(r"next start|prochain|nachster|proxim|prossim|volgende|nastepn")
 
 
+@lru_cache(maxsize=8192)
+def _holds(words: re.Pattern[str], text: str) -> bool:
+    """The same for a device or an area, whose entities ask it again and again."""
+    return bool(words.search(text))
+
+
 @dataclass(slots=True)
 class Item:
     """An entity as the rules read it."""
@@ -540,7 +553,7 @@ class Item:
 
     def says(self, words: re.Pattern[str]) -> bool:
         """Does its own name, its device's or its area's hold one of these words?"""
-        return bool(words.search(self.own) or words.search(self.device) or words.search(self.area))
+        return bool(words.search(self.own)) or _holds(words, self.device) or _holds(words, self.area)
 
 
 @dataclass(slots=True)

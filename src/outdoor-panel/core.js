@@ -247,7 +247,14 @@ export const opIsOn = (hass, id) => {
 };
 
 // ── Numbers and dates, in the user's language ──
-export const opFmt = (hass, v, digits = 1) => (v === null || v === undefined ? "–" : new Intl.NumberFormat(opLang(hass), { maximumFractionDigits: digits }).format(v));
+const OP_INTL = new Map();
+/** The formats, made once per language and options: making one costs far more than using it. */
+export const opIntl = (Kind, lang, opts) => {
+  const key = `${Kind.name}|${lang}|${JSON.stringify(opts)}`;
+  if (!OP_INTL.has(key)) OP_INTL.set(key, new Kind(lang, opts));
+  return OP_INTL.get(key);
+};
+export const opFmt = (hass, v, digits = 1) => (v === null || v === undefined ? "–" : opIntl(Intl.NumberFormat, opLang(hass), { maximumFractionDigits: digits }).format(v));
 export const opFahrenheit = (hass) => hass?.config?.unit_system?.temperature === "°F";
 /** A temperature kept in °C (a threshold, a task's), in the unit of this Home Assistant. */
 export const opDegrees = (hass, c) => (opFahrenheit(hass) ? `${opFmt(hass, (c * 9) / 5 + 32)} °F` : `${opFmt(hass, c)} °C`);
@@ -265,14 +272,14 @@ export const opTime = (hass, t) => {
   if (Number.isNaN(d.getTime())) return "–";
   const f = hass?.locale?.time_format;
   const hour12 = f === "12" ? true : f === "24" ? false : undefined;
-  return new Intl.DateTimeFormat(opLang(hass), { hour: hour12 ? "numeric" : "2-digit", minute: "2-digit", hour12, timeZone: opZone(hass) }).format(d);
+  return opIntl(Intl.DateTimeFormat, opLang(hass), { hour: hour12 ? "numeric" : "2-digit", minute: "2-digit", hour12, timeZone: opZone(hass) }).format(d);
 };
-export const opDay = (hass, t, opts = { weekday: "long" }) => new Intl.DateTimeFormat(opLang(hass), { ...opts, timeZone: opZone(hass) }).format(new Date(t));
+export const opDay = (hass, t, opts = { weekday: "long" }) => opIntl(Intl.DateTimeFormat, opLang(hass), { ...opts, timeZone: opZone(hass) }).format(new Date(t));
 /** A length of time from minutes: "1 h 10" or "45 min". */
 export const opMinutes = (m) => {
   const v = Math.max(0, Math.round(m));
   return v >= 60 ? `${Math.floor(v / 60)} h${v % 60 ? ` ${String(v % 60).padStart(2, "0")}` : ""}` : `${v} min`;
 };
 /** Days ago, in words: "6 days ago", "yesterday". */
-export const opAgo = (hass, days) => new Intl.RelativeTimeFormat(opLang(hass), { numeric: "auto" }).format(-days, "day");
+export const opAgo = (hass, days) => opIntl(Intl.RelativeTimeFormat, opLang(hass), { numeric: "auto" }).format(-days, "day");
 export const opMidnight = (now) => new Date(now).setHours(0, 0, 0, 0);

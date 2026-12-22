@@ -10,6 +10,7 @@ import { opIcon } from "./widgets.js";
 const OP_TAB_ICONS = { overview: OP_PATHS.overview, garden: OP_PATHS.sprout, animals: OP_PATHS.egg, pool: OP_PATHS.pool, equipment: OP_PATHS.mower, settings: OP_PATHS.cog };
 const OP_DRAW = { overview: opOverview, garden: opGarden, animals: opAnimals, pool: opPoolTab, equipment: opEquipment, settings: opSettings };
 const OP_MINUTE = 60000;
+const OP_FETCH_MS = 5 * OP_MINUTE;
 
 export class OutdoorPanel extends HTMLElement {
   constructor() {
@@ -24,13 +25,22 @@ export class OutdoorPanel extends HTMLElement {
     this._armed = "";
     this._toast = "";
     this._blocks = new Map(); // block -> what it holds, so that only what changed is drawn again
+    this._fetched = 0;
+    // Back on the page: what was not asked meanwhile is
+    this._seen = () => {
+      if (document.hidden) return;
+      if (Date.now() - this._fetched >= OP_FETCH_MS) this._fetch();
+      this._render();
+    };
     this.shadowRoot.addEventListener("click", (ev) => this._onClick(ev));
   }
 
   set hass(hass) {
     const first = !this._hass;
     const lang = first ? "" : opLang(this._hass);
+    const back = this._hass?.connected === false && hass.connected;
     this._hass = hass;
+    if (back) this._fetch();
     this.classList?.toggle("dark", !!hass.themes?.darkMode);
     if (first) this._start();
     else if (lang !== opLang(hass)) opLoadStrings(hass).then(() => this._render(true));
@@ -60,10 +70,12 @@ export class OutdoorPanel extends HTMLElement {
     // theme sets (ha-panel-background) shows behind the panel
     const wrapper = this.parentElement;
     if (wrapper?.localName === "ha-panel-custom") wrapper.style.backgroundColor = "transparent";
-    this._timer = setInterval(() => this._fetch(), 5 * OP_MINUTE);
+    this._timer = setInterval(() => this._fetch(), OP_FETCH_MS);
+    document.addEventListener("visibilitychange", this._seen);
     if (this._inv) this._render(true);
   }
   disconnectedCallback() {
+    document.removeEventListener("visibilitychange", this._seen);
     clearInterval(this._timer);
     clearTimeout(this._armTimer);
     this._fold?.detach();
@@ -88,15 +100,18 @@ export class OutdoorPanel extends HTMLElement {
   }
 
   // ── What the states do not hold: the day's history, the daily means, the forecast, the to-do list ──
-  async _ask(message, fallback) {
+  /** The answer, null without one: what was known is kept (no recorder, no forecast: the card is left out). */
+  async _ask(message) {
     try {
-      return (await this._hass.callWS(message)) ?? fallback;
+      return (await this._hass.callWS(message)) ?? null;
     } catch (_e) {
-      return fallback; // no recorder, no forecast: the card is left out
+      return null;
     }
   }
   async _fetch() {
-    if (!this._inv || !this._hass) return;
+    // Home Assistant closes the connection of a page left in the background
+    if (!this._inv || !this._hass || document.hidden) return;
+    this._fetched = Date.now();
     const c = this._context();
     const ids = [...new Set(opLanes(c).map((l) => l.id))];
     const pump = c.zone("pool")?.entities;
@@ -104,8 +119,8 @@ export class OutdoorPanel extends HTMLElement {
     const eggs = c.zone("coop")?.entities.eggs;
     const hives = c.all("hives").flatMap((z) => z.entities.hives.map((h) => h.weight));
     const water = pump?.water_temperature;
-    const rows = (list, days) => (list.length ? this._ask({ type: "history/history_during_period", start_time: new Date(opMidnight(c.now) - days * 864e5).toISOString(), entity_ids: list, minimal_response: true, no_attributes: true, significant_changes_only: false }, {}) : {});
-    const means = (list, days) => (list.length ? this._ask({ type: "recorder/statistics_during_period", start_time: new Date(opMidnight(c.now) - days * 864e5).toISOString(), statistic_ids: list, period: "day", types: ["mean"] }, {}) : {});
+    const rows = (list, days) => (list.length ? this._ask({ type: "history/history_during_period", start_time: new Date(opMidnight(c.now) - days * 864e5).toISOString(), entity_ids: list, minimal_response: true, no_attributes: true, significant_changes_only: false }) : {});
+    const means = (list, days) => (list.length ? this._ask({ type: "recorder/statistics_during_period", start_time: new Date(opMidnight(c.now) - days * 864e5).toISOString(), statistic_ids: list, period: "day", types: ["mean"] }) : {});
     const weather = this._inv.weather;
     const daily = opValid(this._hass.states[weather]) && (this._hass.states[weather].attributes.supported_features & 1) === 1;
     const list = c.zone("garden")?.entities.todo;
@@ -114,13 +129,13 @@ export class OutdoorPanel extends HTMLElement {
       rows(eggs ? [eggs] : [], 6),
       means(hives, 30),
       means(water ? [water] : [], 7),
-      daily ? this._ask({ type: "call_service", domain: "weather", service: "get_forecasts", service_data: { type: "daily" }, target: { entity_id: weather }, return_response: true }, null) : null,
-      list ? this._ask({ type: "todo/item/list", entity_id: list }, null) : null,
+      daily ? this._ask({ type: "call_service", domain: "weather", service: "get_forecasts", service_data: { type: "daily" }, target: { entity_id: weather }, return_response: true }) : null,
+      list ? this._ask({ type: "todo/item/list", entity_id: list }) : null,
     ]);
-    this._history = { ...today, ...week };
-    this._stats = { ...weights, ...temps };
-    this._forecast = forecast?.response?.[weather]?.forecast || [];
-    this._todo = todo?.items || [];
+    this._history = { ...(today && week ? {} : this._history), ...today, ...week };
+    this._stats = { ...(weights && temps ? {} : this._stats), ...weights, ...temps };
+    this._forecast = forecast?.response?.[weather]?.forecast || this._forecast;
+    this._todo = todo?.items || this._todo;
     this._render();
   }
 

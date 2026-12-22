@@ -210,5 +210,5 @@ export const opPlant = (hass, id) => {
   const m = (k) => (Number.isFinite(Number(a[k])) && a[k] !== null && a[k] !== "" ? Number(a[k]) : null);
   const sensors = a.sensors || {};
   const from = (k) => m(k) ?? opNum(hass.states[sensors[k]]);
-  return { name: a.friendly_name || id, key: opPlantKey(`${a.species || ""} ${a.friendly_name || ""} ${id}`), bad: s?.state === "problem", off: !opValid(s), dry: /moisture low/.test(String(a.problem || "")), moisture: from("moisture"), temperature: from("temperature") };
+  return { id, name: a.friendly_name || id, key: opPlantKey(`${a.species || ""} ${a.friendly_name || ""} ${id}`), bad: s?.state === "problem", off: !opValid(s), dry: /moisture low/.test(String(a.problem || "")), moisture: from("moisture"), temperature: from("temperature") };
 };

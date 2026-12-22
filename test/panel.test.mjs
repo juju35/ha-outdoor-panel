@@ -162,3 +162,39 @@ test("in Fahrenheit, the frost and its threshold are", async () => {
   assert.match(words(await open("settings", hass(states))), /33\.8 °F/);
   assert.match(words(await open("settings")), /\b1 °C/);
 });
+
+test("what cannot be asked again keeps what was known, and nothing is asked from a page in the background", async () => {
+  const el = await open("overview");
+  const { _stats: stats, _forecast: forecast } = el;
+  assert.ok(Object.keys(stats).length && forecast.length);
+  el._hass.callWS = async () => {
+    throw new Error("connection lost");
+  };
+  await el._fetch();
+  assert.deepEqual(el._stats, stats);
+  assert.equal(el._forecast, forecast);
+  let asked = 0;
+  el._hass.callWS = async () => {
+    asked++;
+    return null;
+  };
+  document.hidden = true;
+  await el._fetch();
+  el._seen();
+  assert.equal(asked, 0);
+  document.hidden = false;
+  el._seen();
+  assert.equal(asked, 0, "asked a moment ago");
+  el._fetched = 0;
+  el._seen();
+  assert.ok(asked > 0);
+});
+
+test("drawn again without a change, no block is written again", async () => {
+  for (const tab of ["overview", "garden", "animals", "pool", "equipment"]) {
+    const el = await open(tab);
+    const before = new Map(el._blocks);
+    el._render();
+    for (const [id, html] of el._blocks) assert.equal(html, before.get(id), `${tab}: ${id}`);
+  }
+});

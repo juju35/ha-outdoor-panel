@@ -1,5 +1,5 @@
 // ── The tabs: each one gives its blocks, drawn again one by one when what they say changes ──
-import { opAgo, opDay, opEsc, opFmt, opIsOn, opMidnight, opMinutes, opNum, opPair, opT, opTe, opTime, opUnit, opVal, opValid, opDegrees } from "./core.js";
+import { opAgo, opDay, opEsc, opFmt, opIntl, opIsOn, opMidnight, opMinutes, opNum, opPair, opT, opTe, opTime, opUnit, opVal, opValid, opDegrees } from "./core.js";
 import { PlantArt } from "./art-plants.js";
 import { OP_CROPS, OP_PHASES, OP_RANGES, opCoverClosed, opEggsWeek, opKilos, opLook, opMoment, opPhaseOf, opPlant, opSouth, opSpans, opSummary, opTotal, opZoneName } from "./model.js";
 import { opPlaces, opPlanSvg, opZoneSvg } from "./scene.js";
@@ -141,6 +141,13 @@ const opZoneCard = (c, zone, figs, acts, more = "") => {
 };
 
 // ── Garden ──
+const OP_PLANTS = new Map();
+/** A plant's drawing, made once: it takes new ids each time, and the whole card would be written again. */
+const opPlantSvg = ({ id, key, dry }) => {
+  const k = `${id}|${key}|${dry}`;
+  if (!OP_PLANTS.has(k)) OP_PLANTS.set(k, PlantArt.svg(key, { state: dry ? "dry" : "ok" }));
+  return OP_PLANTS.get(k);
+};
 export const opGarden = (c, b) => {
   const top = [];
   const garden = c.zone("garden");
@@ -168,7 +175,7 @@ export const opGarden = (c, b) => {
   }
   const crops = c.settings.crops;
   const month = new Date(c.now).getMonth();
-  const letters = Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(c.hass.locale?.language || "en", { month: "narrow" }).format(new Date(2026, m, 15)));
+  const letters = Array.from({ length: 12 }, (_, m) => opIntl(Intl.DateTimeFormat, c.hass.locale?.language || "en", { month: "narrow" }).format(new Date(2026, m, 15)));
   const calendar = garden || crops.length
     ? opCard(
         opT("season_calendar"),
@@ -182,7 +189,7 @@ export const opGarden = (c, b) => {
   const soilCard = soil.length ? opCard(opT("soil_moisture"), "", opRows(soil.map((id) => [id, opNum(S(c, id))]).sort((x, y) => x[1] - y[1]).map(([id, v]) => opRow("", "", opName(c, id), "", `${opBar(v, v < c.settings.soil_min ? "warn" : "good")}<b>${opEsc(opVal(c.hass, S(c, id), 0))}</b>`)))) : "";
   const plants = (c.zone("plants")?.entities.items || []).map((id) => opPlant(c.hass, id));
   const plantsCard = plants.length
-    ? opCard(opT("zone_plants"), String(plants.length), `<div class="plants">${plants.map((p) => `<div class="plantt">${PlantArt.svg(p.key, { state: p.dry ? "dry" : "ok" })}<div class="g"><div class="n"><b>${opEsc(p.name)}</b></div><div class="s t-${p.off ? "idle" : p.bad ? "warn" : "good"}">${opTe(p.off ? "unavailable" : p.dry ? "dry" : p.bad ? "to_check" : "good")}</div><div class="s">${opEsc([p.moisture === null ? "" : `${opFmt(c.hass, p.moisture, 0)} %`, p.temperature === null ? "" : `${opFmt(c.hass, p.temperature)}°`].filter(Boolean).join(" · "))}</div></div></div>`).join("")}</div>`)
+    ? opCard(opT("zone_plants"), String(plants.length), `<div class="plants">${plants.map((p) => `<div class="plantt">${opPlantSvg(p)}<div class="g"><div class="n"><b>${opEsc(p.name)}</b></div><div class="s t-${p.off ? "idle" : p.bad ? "warn" : "good"}">${opTe(p.off ? "unavailable" : p.dry ? "dry" : p.bad ? "to_check" : "good")}</div><div class="s">${opEsc([p.moisture === null ? "" : `${opFmt(c.hass, p.moisture, 0)} %`, p.temperature === null ? "" : `${opFmt(c.hass, p.temperature)}°`].filter(Boolean).join(" · "))}</div></div></div>`).join("")}</div>`)
     : "";
   const items = c.todo.filter((i) => i.status !== "completed");
   const todoCard = g.todo && opValid(S(c, g.todo)) ? opCard(opT("todo_list"), opEsc(opName(c, g.todo)), items.length ? opRows(items.slice(0, 12).map((i) => `<div class="row"><button class="chk" data-action="tick" data-uid="${opEsc(i.uid)}" data-entity="${opEsc(g.todo)}" aria-label="${opTe("done")}: ${opEsc(i.summary)}"></button><div class="g n">${opEsc(i.summary)}</div>${i.due ? `<span class="s t-idle">${opEsc(opDay(c.hass, i.due.length === 10 ? `${i.due}T12:00` : i.due, { day: "numeric", month: "short" }))}</span>` : ""}</div>`)) : opEmpty("nothing_listed")) : "";
