@@ -124,7 +124,7 @@ The panel's **Settings** tab, for administrators:
 | Zones | all shown | Hides a zone from the plan, the tabs and the alerts |
 | Crops | none | The crops of the season calendar and of the drawn beds |
 | Dry soil below | 30 % | The threshold of the soil and greenhouse alerts |
-| Frost at or below | 1 °C | The threshold of the frost alert |
+| Frost at or below | 1 °C (33.8 °F) | The threshold of the frost alert |
 | Coop still open after sunset | 30 min | The delay before the alert |
 | Send the alerts to | no phone | The phones with the Home Assistant app |
 | Header picture | follows the theme | Always day, or always night |

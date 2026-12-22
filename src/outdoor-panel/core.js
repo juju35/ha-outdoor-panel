@@ -248,6 +248,9 @@ export const opIsOn = (hass, id) => {
 
 // ── Numbers and dates, in the user's language ──
 export const opFmt = (hass, v, digits = 1) => (v === null || v === undefined ? "–" : new Intl.NumberFormat(opLang(hass), { maximumFractionDigits: digits }).format(v));
+export const opFahrenheit = (hass) => hass?.config?.unit_system?.temperature === "°F";
+/** A temperature kept in °C (a threshold, a task's), in the unit of this Home Assistant. */
+export const opDegrees = (hass, c) => (opFahrenheit(hass) ? `${opFmt(hass, (c * 9) / 5 + 32)} °F` : `${opFmt(hass, c)} °C`);
 /** A state's value with its unit. */
 export const opVal = (hass, s, digits = 1) => {
   const n = opNum(s);

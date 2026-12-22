@@ -223,6 +223,9 @@ class OutdoorManager:
         for task in new:
             values = {k: "" if v is None else str(v) for k, v in task.items()}
             message = texts.get(f"task_{task['kind']}", task["kind"])
+            if task["kind"] == "frost" and self.hass.config.units.temperature_unit == UnitOfTemperature.FAHRENHEIT:
+                degrees = TemperatureConverter.convert(task["value"], "°C", UnitOfTemperature.FAHRENHEIT)
+                values["value"], message = str(round(degrees, 1)), message.replace("°C", "°F")
             for key, value in values.items():
                 message = message.replace(f"{{{key}}}", value)
             for target in targets:

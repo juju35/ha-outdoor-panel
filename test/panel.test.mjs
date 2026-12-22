@@ -155,3 +155,10 @@ test("the charter: no filled button, outlined at rest", async () => {
   assert.match(rule, /border:1px solid/);
   assert.doesNotMatch(/\.btn\.on \{([^}]*)\}/.exec(css)[1], /background/);
 });
+
+test("in Fahrenheit, the frost and its threshold are", async () => {
+  const hass = (states_) => makeHass({ states: states_, config: { unit_system: { temperature: "°F" } } });
+  assert.match(words(await open("overview", hass(alertStates))), /Frost tonight: 30\.2 °F/);
+  assert.match(words(await open("settings", hass(states))), /33\.8 °F/);
+  assert.match(words(await open("settings")), /\b1 °C/);
+});

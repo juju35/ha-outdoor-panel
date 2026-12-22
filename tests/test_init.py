@@ -1,12 +1,14 @@
 """Setup, the flows, the panel, its commands, the sensor, the notifications and what survives a restart."""
 
 from datetime import timedelta
+from unittest.mock import patch
 
 import pytest
 from homeassistant.components import frontend
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
+from homeassistant.util.unit_system import US_CUSTOMARY_SYSTEM
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
     async_fire_time_changed,
@@ -138,6 +140,15 @@ async def test_each_alert_notified_once_in_the_home_language(hass: HomeAssistant
     assert len(calls) == 2
     assert calls[0].data["message"] == "Robot : tondeuse bloquée"
     assert calls[0].data["data"]["url"] == "/outdoor"
+
+
+async def test_the_frost_is_notified_in_fahrenheit(hass: HomeAssistant):
+    hass.config.units = US_CUSTOMARY_SYSTEM
+    calls = async_mock_service(hass, "notify", "mobile_app_phone")
+    task = {"key": "frost", "kind": "frost", "zone": "garden", "level": "alert", "value": -1.0}
+    with patch("custom_components.outdoor_panel.manager.evaluate", return_value=[task]):
+        await _setup(hass, {"notify": ["mobile_app_phone"]})
+    assert calls[0].data["message"] == "Frost tonight: 30.2 °F. Cover the plants."
 
 
 async def test_what_is_stored_survives_a_restart(hass: HomeAssistant, hass_storage):

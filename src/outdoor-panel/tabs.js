@@ -1,5 +1,5 @@
 // ── The tabs: each one gives its blocks, drawn again one by one when what they say changes ──
-import { opAgo, opDay, opEsc, opFmt, opIsOn, opMidnight, opMinutes, opNum, opPair, opT, opTe, opTime, opUnit, opVal, opValid } from "./core.js";
+import { opAgo, opDay, opEsc, opFmt, opIsOn, opMidnight, opMinutes, opNum, opPair, opT, opTe, opTime, opUnit, opVal, opValid, opDegrees } from "./core.js";
 import { PlantArt } from "./art-plants.js";
 import { OP_CROPS, OP_PHASES, OP_RANGES, opCoverClosed, opEggsWeek, opKilos, opLook, opMoment, opPhaseOf, opPlant, opSouth, opSpans, opSummary, opTotal, opZoneName } from "./model.js";
 import { opPlaces, opPlanSvg, opZoneSvg } from "./scene.js";
@@ -38,7 +38,7 @@ const opTaskHtml = (c, t) => {
   else if (t.kind === "pump_long") acts.push(t.act ? opBtn(opT("stop"), "stop", opCall(opTurnOff(t.act), t.act)) : "", aside("later", 1, "clock"));
   else acts.push(aside({ frost: "covered", swarm: "checked", compost_turn: "done", pump_water: "checked" }[t.kind] || "done", { frost: 14, swarm: 24, pump_water: 1 }[t.kind] || 6));
   const vars = { ...t, value: typeof t.value === "number" ? opFmt(c.hass, t.value) : "" };
-  return `<div class="task">${opDot(OP_TASK[t.kind] || "ph", t.kind === "frost" ? "cold" : t.level === "alert" ? "bad" : "warn")}<div class="g"><div class="n">${opTe(`task_${t.kind}`, vars)}</div>${t.kind === "compost_turn" ? `<div class="s t-warn">${opEsc(opPair(c.hass, opT("last_turned"), opAgo(c.hass, t.value)))}</div>` : ""}</div><div class="acts">${acts.join("")}</div></div>`;
+  return `<div class="task">${opDot(OP_TASK[t.kind] || "ph", t.kind === "frost" ? "cold" : t.level === "alert" ? "bad" : "warn")}<div class="g"><div class="n">${t.kind === "frost" ? opTe("task_frost", { value: "\u0001" }).replace("\u0001 °C", opEsc(opDegrees(c.hass, t.value))) : opTe(`task_${t.kind}`, vars)}</div>${t.kind === "compost_turn" ? `<div class="s t-warn">${opEsc(opPair(c.hass, opT("last_turned"), opAgo(c.hass, t.value)))}</div>` : ""}</div><div class="acts">${acts.join("")}</div></div>`;
 };
 const opTasksCard = (c) =>
   opCard(opT("today_outside"), c.tasks.length ? opTe("to_do_n", { n: c.tasks.length }) : "", `${c.tasks.length ? `<div class="tasks">${c.tasks.map((t) => opTaskHtml(c, t)).join("")}</div>` : opEmpty("nothing_to_do")}${c.tasks.some((t) => t.kind === "frost") ? opNights(c) : ""}`);
@@ -319,7 +319,7 @@ export const opSettings = (c, b) => {
       "",
       `${opRows([
         opRow("drop", "warn", opT("soil_min"), "", opStepper(`${s.soil_min} %`, { action: "step", key: "soil_min", unit: 5 }, opT("less"), opT("more"))),
-        opRow("frost", "cold", opT("frost_below"), "", opStepper(`${s.frost} °C`, { action: "step", key: "frost", unit: 1 }, opT("less"), opT("more"))),
+        opRow("frost", "cold", opT("frost_below"), "", opStepper(opDegrees(c.hass, s.frost), { action: "step", key: "frost", unit: 1 }, opT("less"), opT("more"))),
         opRow("door", "info", opT("coop_grace"), "", opStepper(`${s.coop_grace} min`, { action: "step", key: "coop_grace", unit: 15 }, opT("less"), opT("more"))),
       ])}<h2 class="h" style="margin-top:14px"><b>${opTe("phones")}</b></h2>${phones.length ? chips(phones.map((p) => [p, p.replace("mobile_app_", "").replace(/_/g, " ")]), (p) => s.notify.includes(p), { action: "phone" }) : opEmpty("no_phone")}`,
     ),
