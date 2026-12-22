@@ -198,3 +198,18 @@ test("drawn again without a change, no block is written again", async () => {
     for (const [id, html] of el._blocks) assert.equal(html, before.get(id), `${tab}: ${id}`);
   }
 });
+
+test("nothing moves when the system asks for reduced motion", async () => {
+  const moving = async () => {
+    let n = 0;
+    for (const tab of ["overview", "garden", "animals", "equipment"]) for (const html of (await open(tab))._blocks.values()) n += (html.match(/<animate/g) || []).length;
+    return n;
+  };
+  assert.ok((await moving()) > 0);
+  globalThis.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
+  try {
+    assert.equal(await moving(), 0);
+  } finally {
+    delete globalThis.matchMedia;
+  }
+});

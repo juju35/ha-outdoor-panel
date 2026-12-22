@@ -10,7 +10,7 @@
  * English is built in; the other languages are loaded on demand from /outdoor_panel/i18n/<lang>.json.
  */
 
-export const OUTDOOR_PANEL_VERSION = "1.0.0";
+export const OUTDOOR_PANEL_VERSION = "1.0.1";
 export const OP_TABS = ["overview", "garden", "animals", "pool", "equipment", "settings"];
 export const OP_ACCENT = "#2f7d4a";
 

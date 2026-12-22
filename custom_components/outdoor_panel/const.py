@@ -1,7 +1,7 @@
 """Constants for the Outdoor Panel integration."""
 
 DOMAIN = "outdoor_panel"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 # Files served by the integration, and the sidebar panel (its own path, not /outdoor_panel, so the frontend's panel
 # route never shadows the files)

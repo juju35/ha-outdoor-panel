@@ -2,7 +2,7 @@
 import { OP_ACCENT, OP_TABS, OUTDOOR_PANEL_VERSION, opDay, opFmt, opLang, opLoadStrings, opMidnight, opNum, opT, opTe, opValid } from "./core.js";
 import { OP_PATHS } from "./icons.js";
 import { opFold } from "./fold.js";
-import { opBannerSvg } from "./scene.js";
+import { opBannerSvg, opCalm } from "./scene.js";
 import { OP_CSS } from "./styles.js";
 import { opAnimals, opEquipment, opGarden, opLanes, opLooks, opOverview, opPoolTab, opSettings, opTabOf } from "./tabs.js";
 import { opIcon } from "./widgets.js";
@@ -72,10 +72,13 @@ export class OutdoorPanel extends HTMLElement {
     if (wrapper?.localName === "ha-panel-custom") wrapper.style.backgroundColor = "transparent";
     this._timer = setInterval(() => this._fetch(), OP_FETCH_MS);
     document.addEventListener("visibilitychange", this._seen);
+    this._calm = opCalm();
+    this._calm?.addEventListener("change", this._seen);
     if (this._inv) this._render(true);
   }
   disconnectedCallback() {
     document.removeEventListener("visibilitychange", this._seen);
+    this._calm?.removeEventListener("change", this._seen);
     clearInterval(this._timer);
     clearTimeout(this._armTimer);
     this._fold?.detach();
