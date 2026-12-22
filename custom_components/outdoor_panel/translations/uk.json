@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Додає на бічну панель розділ «Надворі»: сад, тварини, басейн і обладнання. Усе знаходиться за зонами та назвами пристроїв; сутності можна вибрати самостійно в параметрах."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel уже налаштовано."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Вибрати сутності",
+        "description": "Порожнє поле зберігає те, що панель знаходить сама.",
+        "menu_options": {
+          "garden": "Сад, погода",
+          "greenhouse": "Теплиця, компост",
+          "animals": "Тварини",
+          "pool": "Басейн",
+          "equipment": "Обладнання"
+        }
+      },
+      "garden": {
+        "title": "Сад, погода",
+        "data": {
+          "list__soil": "Вологість ґрунту",
+          "list__watering": "Полив",
+          "list__plants": "Рослини",
+          "todo": "Список справ",
+          "garden__harvest": "Збір",
+          "weather": "Погода",
+          "outside": "Температура надворі"
+        }
+      },
+      "greenhouse": {
+        "title": "Теплиця, компост",
+        "data": {
+          "greenhouse__temperature": "Теплиця: температура",
+          "greenhouse__humidity": "Теплиця: вологість",
+          "greenhouse__soil_moisture": "Теплиця: вологість ґрунту",
+          "greenhouse__illuminance": "Теплиця: освітленість",
+          "greenhouse__vent": "Теплиця: кватирка",
+          "greenhouse__watering": "Теплиця: полив",
+          "compost__temperature": "Компост: ядро",
+          "compost__moisture": "Компост: вологість",
+          "compost__last_turned": "Компост: останнє перевертання",
+          "compost__started": "Компост: розпочато"
+        }
+      },
+      "animals": {
+        "title": "Тварини",
+        "data": {
+          "coop__door": "Курник: двері",
+          "coop__eggs": "Курник: яйця сьогодні",
+          "coop__feed": "Курник: корм",
+          "coop__water": "Курник: вода",
+          "coop__temperature": "Курник: температура",
+          "list__hives": "Вулики: вага"
+        }
+      },
+      "pool": {
+        "title": "Басейн",
+        "data": {
+          "pool__water_temperature": "Температура води",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Вільний хлор",
+          "pool__salt": "Сіль",
+          "pool__pump": "Насос",
+          "pool__heat_pump": "Тепловий насос",
+          "pool__electrolyser": "Електролізер",
+          "pool__light": "Освітленість",
+          "pool__cover": "Покриття",
+          "pool__robot": "Робот",
+          "pool__filtration_time": "Фільтрація сьогодні",
+          "pool__filtration_target": "Мета фільтрації",
+          "pool__power": "Потужність",
+          "pool__energy": "Енергія"
+        }
+      },
+      "equipment": {
+        "title": "Обладнання",
+        "data": {
+          "list__mowers": "Газонокосарки",
+          "list__pumps": "Водяні насоси",
+          "tank__level": "Бак дощової води: рівень",
+          "tank__volume": "Бак дощової води: об'єм",
+          "list__lights": "Освітлення",
+          "list__batteries": "Батареї"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Зробити",
+        "state_attributes": {
+          "alerts": {
+            "name": "Попередження"
+          },
+          "tasks": {
+            "name": "Завдання"
+          },
+          "badge": {
+            "name": "Лічильник на бічній панелі"
+          }
+        }
+      }
+    }
+  }
+}

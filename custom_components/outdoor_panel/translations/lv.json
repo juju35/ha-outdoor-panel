@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Pievieno sānjoslai paneli Ārā: dārzs, dzīvnieki, baseins un aprīkojums. Viss tiek atrasts pēc ierīču zonām un nosaukumiem; entītijas varat izvēlēties pats opcijās."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel jau ir iestatīts."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Izvēlēties entītijas",
+        "description": "Tukšs lauks saglabā to, ko panelis atrod pats.",
+        "menu_options": {
+          "garden": "Dārzs, laikapstākļi",
+          "greenhouse": "Siltumnīca, komposts",
+          "animals": "Dzīvnieki",
+          "pool": "Baseins",
+          "equipment": "Aprīkojums"
+        }
+      },
+      "garden": {
+        "title": "Dārzs, laikapstākļi",
+        "data": {
+          "list__soil": "Augsnes mitrums",
+          "list__watering": "Laistīšana",
+          "list__plants": "Augi",
+          "todo": "Uzdevumu saraksts",
+          "garden__harvest": "Raža",
+          "weather": "Laikapstākļi",
+          "outside": "Āra temperatūra"
+        }
+      },
+      "greenhouse": {
+        "title": "Siltumnīca, komposts",
+        "data": {
+          "greenhouse__temperature": "Siltumnīca: temperatūra",
+          "greenhouse__humidity": "Siltumnīca: mitrums",
+          "greenhouse__soil_moisture": "Siltumnīca: augsnes mitrums",
+          "greenhouse__illuminance": "Siltumnīca: gaisma",
+          "greenhouse__vent": "Siltumnīca: lūka",
+          "greenhouse__watering": "Siltumnīca: laistīšana",
+          "compost__temperature": "Komposts: kodols",
+          "compost__moisture": "Komposts: mitrums",
+          "compost__last_turned": "Komposts: pēdējoreiz apgriezts",
+          "compost__started": "Komposts: sākums"
+        }
+      },
+      "animals": {
+        "title": "Dzīvnieki",
+        "data": {
+          "coop__door": "Vistu kūts: durvis",
+          "coop__eggs": "Vistu kūts: olas šodien",
+          "coop__feed": "Vistu kūts: barība",
+          "coop__water": "Vistu kūts: ūdens",
+          "coop__temperature": "Vistu kūts: temperatūra",
+          "list__hives": "Stropi: svars"
+        }
+      },
+      "pool": {
+        "title": "Baseins",
+        "data": {
+          "pool__water_temperature": "Ūdens temperatūra",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Brīvais hlors",
+          "pool__salt": "Sāls",
+          "pool__pump": "Sūknis",
+          "pool__heat_pump": "Siltumsūknis",
+          "pool__electrolyser": "Elektrolizators",
+          "pool__light": "Gaisma",
+          "pool__cover": "Pārsegs",
+          "pool__robot": "Robots",
+          "pool__filtration_time": "Filtrācija šodien",
+          "pool__filtration_target": "Filtrācijas mērķis",
+          "pool__power": "Jauda",
+          "pool__energy": "Enerģija"
+        }
+      },
+      "equipment": {
+        "title": "Aprīkojums",
+        "data": {
+          "list__mowers": "Zāles pļāvēji",
+          "list__pumps": "Ūdens sūkņi",
+          "tank__level": "Lietus ūdens tvertne: līmenis",
+          "tank__volume": "Lietus ūdens tvertne: tilpums",
+          "list__lights": "Gaismas",
+          "list__batteries": "Baterijas"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Jāizdara",
+        "state_attributes": {
+          "alerts": {
+            "name": "Brīdinājumi"
+          },
+          "tasks": {
+            "name": "Uzdevumi"
+          },
+          "badge": {
+            "name": "Skaitītājs sānjoslā"
+          }
+        }
+      }
+    }
+  }
+}

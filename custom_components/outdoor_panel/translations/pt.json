@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Adiciona o painel Exterior à barra lateral: jardim, animais, piscina e equipamentos. Tudo é encontrado a partir das áreas e dos nomes dos seus dispositivos; pode escolher as entidades nas opções."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "O Outdoor Panel já está configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Escolher as entidades",
+        "description": "Um campo vazio mantém o que o painel encontra sozinho.",
+        "menu_options": {
+          "garden": "Jardim, meteorologia",
+          "greenhouse": "Estufa, composto",
+          "animals": "Animais",
+          "pool": "Piscina",
+          "equipment": "Equipamentos"
+        }
+      },
+      "garden": {
+        "title": "Jardim, meteorologia",
+        "data": {
+          "list__soil": "Humidade do solo",
+          "list__watering": "Rega",
+          "list__plants": "Plantas",
+          "todo": "Lista de tarefas",
+          "garden__harvest": "Colheita",
+          "weather": "Meteorologia",
+          "outside": "Temperatura exterior"
+        }
+      },
+      "greenhouse": {
+        "title": "Estufa, composto",
+        "data": {
+          "greenhouse__temperature": "Estufa: temperatura",
+          "greenhouse__humidity": "Estufa: humidade",
+          "greenhouse__soil_moisture": "Estufa: humidade do solo",
+          "greenhouse__illuminance": "Estufa: luz",
+          "greenhouse__vent": "Estufa: janela",
+          "greenhouse__watering": "Estufa: rega",
+          "compost__temperature": "Composto: núcleo",
+          "compost__moisture": "Composto: humidade",
+          "compost__last_turned": "Composto: último revolvimento",
+          "compost__started": "Composto: iniciado em"
+        }
+      },
+      "animals": {
+        "title": "Animais",
+        "data": {
+          "coop__door": "Galinheiro: porta",
+          "coop__eggs": "Galinheiro: ovos de hoje",
+          "coop__feed": "Galinheiro: ração",
+          "coop__water": "Galinheiro: água",
+          "coop__temperature": "Galinheiro: temperatura",
+          "list__hives": "Colmeias: peso"
+        }
+      },
+      "pool": {
+        "title": "Piscina",
+        "data": {
+          "pool__water_temperature": "Temperatura da água",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Cloro livre",
+          "pool__salt": "Sal",
+          "pool__pump": "Bomba",
+          "pool__heat_pump": "Bomba de calor",
+          "pool__electrolyser": "Eletrolisador",
+          "pool__light": "Luz",
+          "pool__cover": "Cobertura",
+          "pool__robot": "Robô",
+          "pool__filtration_time": "Filtração de hoje",
+          "pool__filtration_target": "Objetivo de filtração",
+          "pool__power": "Potência",
+          "pool__energy": "Energia"
+        }
+      },
+      "equipment": {
+        "title": "Equipamentos",
+        "data": {
+          "list__mowers": "Corta-relvas",
+          "list__pumps": "Bombas de água",
+          "tank__level": "Depósito de chuva: nível",
+          "tank__volume": "Depósito de chuva: volume",
+          "list__lights": "Luzes",
+          "list__batteries": "Baterias"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "A fazer",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alertas"
+          },
+          "tasks": {
+            "name": "Tarefas"
+          },
+          "badge": {
+            "name": "Contador na barra lateral"
+          }
+        }
+      }
+    }
+  }
+}

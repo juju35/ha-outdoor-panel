@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Aggiunge il pannello Esterno alla barra laterale: giardino, animali, piscina e attrezzature. Tutto viene trovato dalle aree e dai nomi dei tuoi dispositivi; puoi scegliere le entità nelle opzioni."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Scegli le entità",
+        "description": "Un campo vuoto mantiene ciò che il pannello trova da solo.",
+        "menu_options": {
+          "garden": "Giardino, meteo",
+          "greenhouse": "Serra, compost",
+          "animals": "Animali",
+          "pool": "Piscina",
+          "equipment": "Dotazioni"
+        }
+      },
+      "garden": {
+        "title": "Giardino, meteo",
+        "data": {
+          "list__soil": "Umidità del terreno",
+          "list__watering": "Irrigazione",
+          "list__plants": "Piante",
+          "todo": "Lista delle attività",
+          "garden__harvest": "Raccolta",
+          "weather": "Meteo",
+          "outside": "Temperatura esterna"
+        }
+      },
+      "greenhouse": {
+        "title": "Serra, compost",
+        "data": {
+          "greenhouse__temperature": "Serra: temperatura",
+          "greenhouse__humidity": "Serra: umidità",
+          "greenhouse__soil_moisture": "Serra: umidità del terreno",
+          "greenhouse__illuminance": "Serra: luce",
+          "greenhouse__vent": "Serra: apertura",
+          "greenhouse__watering": "Serra: irrigazione",
+          "compost__temperature": "Compost: cuore",
+          "compost__moisture": "Compost: umidità",
+          "compost__last_turned": "Compost: ultimo rivoltamento",
+          "compost__started": "Compost: iniziato il"
+        }
+      },
+      "animals": {
+        "title": "Animali",
+        "data": {
+          "coop__door": "Pollaio: porta",
+          "coop__eggs": "Pollaio: uova di oggi",
+          "coop__feed": "Pollaio: mangime",
+          "coop__water": "Pollaio: acqua",
+          "coop__temperature": "Pollaio: temperatura",
+          "list__hives": "Arnie: peso"
+        }
+      },
+      "pool": {
+        "title": "Piscina",
+        "data": {
+          "pool__water_temperature": "Temperatura dell'acqua",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Cloro libero",
+          "pool__salt": "Sale",
+          "pool__pump": "Pompa",
+          "pool__heat_pump": "Pompa di calore",
+          "pool__electrolyser": "Elettrolizzatore",
+          "pool__light": "Luce",
+          "pool__cover": "Copertura",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtrazione di oggi",
+          "pool__filtration_target": "Obiettivo di filtrazione",
+          "pool__power": "Potenza",
+          "pool__energy": "Energia"
+        }
+      },
+      "equipment": {
+        "title": "Dotazioni",
+        "data": {
+          "list__mowers": "Tosaerba",
+          "list__pumps": "Pompe dell'acqua",
+          "tank__level": "Serbatoio piovano: livello",
+          "tank__volume": "Serbatoio piovano: volume",
+          "list__lights": "Luci",
+          "list__batteries": "Batterie"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Da fare",
+        "state_attributes": {
+          "alerts": {
+            "name": "Avvisi"
+          },
+          "tasks": {
+            "name": "Attività"
+          },
+          "badge": {
+            "name": "Contatore nella barra laterale"
+          }
+        }
+      }
+    }
+  }
+}

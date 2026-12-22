@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Fügt der Seitenleiste das Außen-Panel hinzu: Garten, Tiere, Pool und Technik. Alles wird anhand der Bereiche und Namen deiner Geräte gefunden; die Entitäten kannst du in den Optionen selbst auswählen."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Entitäten auswählen",
+        "description": "Ein leeres Feld behält, was das Panel selbst findet.",
+        "menu_options": {
+          "garden": "Garten, Wetter",
+          "greenhouse": "Gewächshaus, Kompost",
+          "animals": "Tiere",
+          "pool": "Pool",
+          "equipment": "Ausstattung"
+        }
+      },
+      "garden": {
+        "title": "Garten, Wetter",
+        "data": {
+          "list__soil": "Bodenfeuchte",
+          "list__watering": "Bewässerung",
+          "list__plants": "Pflanzen",
+          "todo": "To-do-Liste",
+          "garden__harvest": "Ernten",
+          "weather": "Wetter",
+          "outside": "Außentemperatur"
+        }
+      },
+      "greenhouse": {
+        "title": "Gewächshaus, Kompost",
+        "data": {
+          "greenhouse__temperature": "Gewächshaus: Temperatur",
+          "greenhouse__humidity": "Gewächshaus: Luftfeuchtigkeit",
+          "greenhouse__soil_moisture": "Gewächshaus: Bodenfeuchte",
+          "greenhouse__illuminance": "Gewächshaus: Licht",
+          "greenhouse__vent": "Gewächshaus: Lüftung",
+          "greenhouse__watering": "Gewächshaus: Bewässerung",
+          "compost__temperature": "Kompost: Kern",
+          "compost__moisture": "Kompost: Feuchte",
+          "compost__last_turned": "Kompost: Zuletzt umgesetzt",
+          "compost__started": "Kompost: Begonnen am"
+        }
+      },
+      "animals": {
+        "title": "Tiere",
+        "data": {
+          "coop__door": "Hühnerstall: Tür",
+          "coop__eggs": "Hühnerstall: Eier heute",
+          "coop__feed": "Hühnerstall: Futter",
+          "coop__water": "Hühnerstall: Wasser",
+          "coop__temperature": "Hühnerstall: Temperatur",
+          "list__hives": "Bienenstöcke: Gewicht"
+        }
+      },
+      "pool": {
+        "title": "Pool",
+        "data": {
+          "pool__water_temperature": "Wassertemperatur",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Freies Chlor",
+          "pool__salt": "Salz",
+          "pool__pump": "Pumpe",
+          "pool__heat_pump": "Wärmepumpe",
+          "pool__electrolyser": "Elektrolyse",
+          "pool__light": "Licht",
+          "pool__cover": "Abdeckung",
+          "pool__robot": "Roboter",
+          "pool__filtration_time": "Filterung heute",
+          "pool__filtration_target": "Filterziel",
+          "pool__power": "Leistung",
+          "pool__energy": "Energie"
+        }
+      },
+      "equipment": {
+        "title": "Ausstattung",
+        "data": {
+          "list__mowers": "Mähroboter",
+          "list__pumps": "Wasserpumpen",
+          "tank__level": "Regentank: Füllstand",
+          "tank__volume": "Regentank: Volumen",
+          "list__lights": "Lichter",
+          "list__batteries": "Batterien"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Zu tun",
+        "state_attributes": {
+          "alerts": {
+            "name": "Warnungen"
+          },
+          "tasks": {
+            "name": "Aufgaben"
+          },
+          "badge": {
+            "name": "Zähler in der Seitenleiste"
+          }
+        }
+      }
+    }
+  }
+}

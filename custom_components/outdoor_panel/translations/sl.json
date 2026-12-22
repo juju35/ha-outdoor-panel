@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Doda ploščo Zunaj v stransko vrstico: vrt, živali, bazen in oprema. Vse se najde po območjih in imenih naprav; entitete lahko izberete sami v možnostih."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel je že nastavljen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Izberi entitete",
+        "description": "Prazno polje ohrani, kar plošča najde sama.",
+        "menu_options": {
+          "garden": "Vrt, vreme",
+          "greenhouse": "Rastlinjak, kompost",
+          "animals": "Živali",
+          "pool": "Bazen",
+          "equipment": "Oprema"
+        }
+      },
+      "garden": {
+        "title": "Vrt, vreme",
+        "data": {
+          "list__soil": "Vlažnost tal",
+          "list__watering": "Zalivanje",
+          "list__plants": "Rastline",
+          "todo": "Seznam opravil",
+          "garden__harvest": "Obiranje",
+          "weather": "Vreme",
+          "outside": "Zunanja temperatura"
+        }
+      },
+      "greenhouse": {
+        "title": "Rastlinjak, kompost",
+        "data": {
+          "greenhouse__temperature": "Rastlinjak: temperatura",
+          "greenhouse__humidity": "Rastlinjak: vlažnost",
+          "greenhouse__soil_moisture": "Rastlinjak: vlažnost tal",
+          "greenhouse__illuminance": "Rastlinjak: svetloba",
+          "greenhouse__vent": "Rastlinjak: zračnik",
+          "greenhouse__watering": "Rastlinjak: zalivanje",
+          "compost__temperature": "Kompost: jedro",
+          "compost__moisture": "Kompost: vlažnost",
+          "compost__last_turned": "Kompost: nazadnje premešan",
+          "compost__started": "Kompost: začetek"
+        }
+      },
+      "animals": {
+        "title": "Živali",
+        "data": {
+          "coop__door": "Kokošnjak: vrata",
+          "coop__eggs": "Kokošnjak: jajca danes",
+          "coop__feed": "Kokošnjak: krma",
+          "coop__water": "Kokošnjak: voda",
+          "coop__temperature": "Kokošnjak: temperatura",
+          "list__hives": "Panji: teža"
+        }
+      },
+      "pool": {
+        "title": "Bazen",
+        "data": {
+          "pool__water_temperature": "Temperatura vode",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Prosti klor",
+          "pool__salt": "Sol",
+          "pool__pump": "Črpalka",
+          "pool__heat_pump": "Toplotna črpalka",
+          "pool__electrolyser": "Elektrolizer",
+          "pool__light": "Svetloba",
+          "pool__cover": "Pokrivalo",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtracija danes",
+          "pool__filtration_target": "Cilj filtracije",
+          "pool__power": "Moč",
+          "pool__energy": "Energija"
+        }
+      },
+      "equipment": {
+        "title": "Oprema",
+        "data": {
+          "list__mowers": "Kosilnice",
+          "list__pumps": "Vodne črpalke",
+          "tank__level": "Rezervoar za deževnico: nivo",
+          "tank__volume": "Rezervoar za deževnico: prostornina",
+          "list__lights": "Luči",
+          "list__batteries": "Baterije"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Za narediti",
+        "state_attributes": {
+          "alerts": {
+            "name": "Opozorila"
+          },
+          "tasks": {
+            "name": "Opravila"
+          },
+          "badge": {
+            "name": "Števec v stranski vrstici"
+          }
+        }
+      }
+    }
+  }
+}

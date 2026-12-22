@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Lägger till panelen Utomhus i sidofältet: trädgård, djur, pool och utrustning. Allt hittas utifrån områden och namn på dina enheter; du kan själv välja entiteterna i alternativen."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel är redan konfigurerad."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Välj entiteter",
+        "description": "Ett tomt fält behåller det som panelen själv hittar.",
+        "menu_options": {
+          "garden": "Trädgård, väder",
+          "greenhouse": "Växthus, kompost",
+          "animals": "Djur",
+          "pool": "Pool",
+          "equipment": "Utrustning"
+        }
+      },
+      "garden": {
+        "title": "Trädgård, väder",
+        "data": {
+          "list__soil": "Jordfuktighet",
+          "list__watering": "Bevattning",
+          "list__plants": "Växter",
+          "todo": "Att göra-lista",
+          "garden__harvest": "Skörda",
+          "weather": "Väder",
+          "outside": "Utomhustemperatur"
+        }
+      },
+      "greenhouse": {
+        "title": "Växthus, kompost",
+        "data": {
+          "greenhouse__temperature": "Växthus: temperatur",
+          "greenhouse__humidity": "Växthus: luftfuktighet",
+          "greenhouse__soil_moisture": "Växthus: jordfuktighet",
+          "greenhouse__illuminance": "Växthus: ljus",
+          "greenhouse__vent": "Växthus: lucka",
+          "greenhouse__watering": "Växthus: bevattning",
+          "compost__temperature": "Kompost: kärna",
+          "compost__moisture": "Kompost: fukt",
+          "compost__last_turned": "Kompost: senast vänd",
+          "compost__started": "Kompost: startad den"
+        }
+      },
+      "animals": {
+        "title": "Djur",
+        "data": {
+          "coop__door": "Hönshus: dörr",
+          "coop__eggs": "Hönshus: ägg i dag",
+          "coop__feed": "Hönshus: foder",
+          "coop__water": "Hönshus: vatten",
+          "coop__temperature": "Hönshus: temperatur",
+          "list__hives": "Bikupor: vikt"
+        }
+      },
+      "pool": {
+        "title": "Pool",
+        "data": {
+          "pool__water_temperature": "Vattentemperatur",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Fritt klor",
+          "pool__salt": "Salt",
+          "pool__pump": "Pump",
+          "pool__heat_pump": "Värmepump",
+          "pool__electrolyser": "Saltklorinator",
+          "pool__light": "Ljus",
+          "pool__cover": "Pooltäckning",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtrering i dag",
+          "pool__filtration_target": "Filtreringsmål",
+          "pool__power": "Effekt",
+          "pool__energy": "Energi"
+        }
+      },
+      "equipment": {
+        "title": "Utrustning",
+        "data": {
+          "list__mowers": "Gräsklippare",
+          "list__pumps": "Vattenpumpar",
+          "tank__level": "Regnvattentank: nivå",
+          "tank__volume": "Regnvattentank: volym",
+          "list__lights": "Lampor",
+          "list__batteries": "Batterier"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Att göra",
+        "state_attributes": {
+          "alerts": {
+            "name": "Varningar"
+          },
+          "tasks": {
+            "name": "Uppgifter"
+          },
+          "badge": {
+            "name": "Räknare i sidofältet"
+          }
+        }
+      }
+    }
+  }
+}

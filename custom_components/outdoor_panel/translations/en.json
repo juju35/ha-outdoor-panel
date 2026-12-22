@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Adds the Outdoor panel to the sidebar: garden, animals, pool and equipment. Everything is found from the areas and the names of your devices; you can pick the entities yourself in the options."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Choose the entities",
+        "description": "A field left empty keeps what the panel finds by itself.",
+        "menu_options": {
+          "garden": "Garden, weather",
+          "greenhouse": "Greenhouse, compost",
+          "animals": "Animals",
+          "pool": "Pool",
+          "equipment": "Equipment"
+        }
+      },
+      "garden": {
+        "title": "Garden, weather",
+        "data": {
+          "list__soil": "Soil moisture",
+          "list__watering": "Watering",
+          "list__plants": "Plants",
+          "todo": "To-do list",
+          "garden__harvest": "Harvest",
+          "weather": "Weather",
+          "outside": "Outdoor temperature"
+        }
+      },
+      "greenhouse": {
+        "title": "Greenhouse, compost",
+        "data": {
+          "greenhouse__temperature": "Greenhouse: temperature",
+          "greenhouse__humidity": "Greenhouse: humidity",
+          "greenhouse__soil_moisture": "Greenhouse: soil moisture",
+          "greenhouse__illuminance": "Greenhouse: light",
+          "greenhouse__vent": "Greenhouse: vent",
+          "greenhouse__watering": "Greenhouse: watering",
+          "compost__temperature": "Compost: core temperature",
+          "compost__moisture": "Compost: moisture",
+          "compost__last_turned": "Compost: last turned",
+          "compost__started": "Compost: started on"
+        }
+      },
+      "animals": {
+        "title": "Animals",
+        "data": {
+          "coop__door": "Chicken coop: door",
+          "coop__eggs": "Chicken coop: eggs today",
+          "coop__feed": "Chicken coop: feed",
+          "coop__water": "Chicken coop: water",
+          "coop__temperature": "Chicken coop: temperature",
+          "list__hives": "Beehives: weight"
+        }
+      },
+      "pool": {
+        "title": "Pool",
+        "data": {
+          "pool__water_temperature": "Water temperature",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Free chlorine",
+          "pool__salt": "Salt",
+          "pool__pump": "Pump",
+          "pool__heat_pump": "Heat pump",
+          "pool__electrolyser": "Electrolyser",
+          "pool__light": "Light",
+          "pool__cover": "Cover",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtration today",
+          "pool__filtration_target": "Filtration target",
+          "pool__power": "Power",
+          "pool__energy": "Energy"
+        }
+      },
+      "equipment": {
+        "title": "Equipment",
+        "data": {
+          "list__mowers": "Mowers",
+          "list__pumps": "Water pumps",
+          "tank__level": "Rain tank: level",
+          "tank__volume": "Rain tank: volume",
+          "list__lights": "Lights",
+          "list__batteries": "Batteries"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "To do",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alerts"
+          },
+          "tasks": {
+            "name": "Tasks"
+          },
+          "badge": {
+            "name": "Badge in the sidebar"
+          }
+        }
+      }
+    }
+  }
+}

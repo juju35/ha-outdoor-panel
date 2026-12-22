@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Ajoute le panneau Extérieur à la barre latérale : jardin, animaux, piscine et équipements. Tout est trouvé d'après les zones et les noms de vos appareils ; vous pouvez choisir les entités vous-même dans les options."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel est déjà configuré."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Choisir les entités",
+        "description": "Un champ laissé vide garde ce que le panneau trouve tout seul.",
+        "menu_options": {
+          "garden": "Jardin, météo",
+          "greenhouse": "Serre, compost",
+          "animals": "Animaux",
+          "pool": "Piscine",
+          "equipment": "Équipements"
+        }
+      },
+      "garden": {
+        "title": "Jardin, météo",
+        "data": {
+          "list__soil": "Humidité du sol",
+          "list__watering": "Arrosage",
+          "list__plants": "Plantes",
+          "todo": "Liste de tâches",
+          "garden__harvest": "Récolte",
+          "weather": "Météo",
+          "outside": "Température extérieure"
+        }
+      },
+      "greenhouse": {
+        "title": "Serre, compost",
+        "data": {
+          "greenhouse__temperature": "Serre : température",
+          "greenhouse__humidity": "Serre : humidité",
+          "greenhouse__soil_moisture": "Serre : humidité du sol",
+          "greenhouse__illuminance": "Serre : lumière",
+          "greenhouse__vent": "Serre : ouvrant",
+          "greenhouse__watering": "Serre : arrosage",
+          "compost__temperature": "Compost : cœur",
+          "compost__moisture": "Compost : humidité",
+          "compost__last_turned": "Compost : dernier retournement",
+          "compost__started": "Compost : démarré le"
+        }
+      },
+      "animals": {
+        "title": "Animaux",
+        "data": {
+          "coop__door": "Poulailler : porte",
+          "coop__eggs": "Poulailler : œufs du jour",
+          "coop__feed": "Poulailler : nourriture",
+          "coop__water": "Poulailler : eau",
+          "coop__temperature": "Poulailler : température",
+          "list__hives": "Ruches : poids"
+        }
+      },
+      "pool": {
+        "title": "Piscine",
+        "data": {
+          "pool__water_temperature": "Température de l'eau",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Chlore libre",
+          "pool__salt": "Sel",
+          "pool__pump": "Pompe",
+          "pool__heat_pump": "Pompe à chaleur",
+          "pool__electrolyser": "Électrolyseur",
+          "pool__light": "Lumière",
+          "pool__cover": "Couverture",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtration du jour",
+          "pool__filtration_target": "Objectif de filtration",
+          "pool__power": "Puissance",
+          "pool__energy": "Énergie"
+        }
+      },
+      "equipment": {
+        "title": "Équipements",
+        "data": {
+          "list__mowers": "Tondeuses",
+          "list__pumps": "Pompes à eau",
+          "tank__level": "Cuve d'eau de pluie : niveau",
+          "tank__volume": "Cuve d'eau de pluie : volume",
+          "list__lights": "Lumières",
+          "list__batteries": "Piles et batteries"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "À faire",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alertes"
+          },
+          "tasks": {
+            "name": "Tâches"
+          },
+          "badge": {
+            "name": "Pastille dans la barre latérale"
+          }
+        }
+      }
+    }
+  }
+}

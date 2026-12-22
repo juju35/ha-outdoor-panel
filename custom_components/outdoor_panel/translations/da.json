@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Tilføjer panelet Udendørs til sidepanelet: have, dyr, pool og udstyr. Alt findes ud fra områder og navne på dine enheder; du kan selv vælge entiteterne i indstillingerne."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel er allerede konfigureret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vælg entiteter",
+        "description": "Et tomt felt beholder det, panelet selv finder.",
+        "menu_options": {
+          "garden": "Have, vejr",
+          "greenhouse": "Drivhus, kompost",
+          "animals": "Dyr",
+          "pool": "Pool",
+          "equipment": "Udstyr"
+        }
+      },
+      "garden": {
+        "title": "Have, vejr",
+        "data": {
+          "list__soil": "Jordfugtighed",
+          "list__watering": "Vanding",
+          "list__plants": "Planter",
+          "todo": "Opgaveliste",
+          "garden__harvest": "Høste",
+          "weather": "Vejr",
+          "outside": "Udetemperatur"
+        }
+      },
+      "greenhouse": {
+        "title": "Drivhus, kompost",
+        "data": {
+          "greenhouse__temperature": "Drivhus: temperatur",
+          "greenhouse__humidity": "Drivhus: luftfugtighed",
+          "greenhouse__soil_moisture": "Drivhus: jordfugtighed",
+          "greenhouse__illuminance": "Drivhus: lys",
+          "greenhouse__vent": "Drivhus: vindue",
+          "greenhouse__watering": "Drivhus: vanding",
+          "compost__temperature": "Kompost: kerne",
+          "compost__moisture": "Kompost: fugt",
+          "compost__last_turned": "Kompost: sidst vendt",
+          "compost__started": "Kompost: startet den"
+        }
+      },
+      "animals": {
+        "title": "Dyr",
+        "data": {
+          "coop__door": "Hønsehus: dør",
+          "coop__eggs": "Hønsehus: æg i dag",
+          "coop__feed": "Hønsehus: foder",
+          "coop__water": "Hønsehus: vand",
+          "coop__temperature": "Hønsehus: temperatur",
+          "list__hives": "Bistader: vægt"
+        }
+      },
+      "pool": {
+        "title": "Pool",
+        "data": {
+          "pool__water_temperature": "Vandtemperatur",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Frit klor",
+          "pool__salt": "Salt",
+          "pool__pump": "Pumpe",
+          "pool__heat_pump": "Varmepumpe",
+          "pool__electrolyser": "Saltklorinator",
+          "pool__light": "Lys",
+          "pool__cover": "Overdækning",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtrering i dag",
+          "pool__filtration_target": "Filtreringsmål",
+          "pool__power": "Effekt",
+          "pool__energy": "Energi"
+        }
+      },
+      "equipment": {
+        "title": "Udstyr",
+        "data": {
+          "list__mowers": "Plæneklippere",
+          "list__pumps": "Vandpumper",
+          "tank__level": "Regnvandstank: niveau",
+          "tank__volume": "Regnvandstank: volumen",
+          "list__lights": "Lys",
+          "list__batteries": "Batterier"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Skal gøres",
+        "state_attributes": {
+          "alerts": {
+            "name": "Advarsler"
+          },
+          "tasks": {
+            "name": "Opgaver"
+          },
+          "badge": {
+            "name": "Tæller i sidepanelet"
+          }
+        }
+      }
+    }
+  }
+}

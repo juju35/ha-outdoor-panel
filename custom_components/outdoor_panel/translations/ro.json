@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Adaugă panoul Exterior în bara laterală: grădină, animale, piscină și echipamente. Totul este găsit după zonele și numele dispozitivelor; poți alege entitățile în opțiuni."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel este deja configurat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alege entitățile",
+        "description": "Un câmp gol păstrează ce găsește panoul singur.",
+        "menu_options": {
+          "garden": "Grădină, vreme",
+          "greenhouse": "Seră, compost",
+          "animals": "Animale",
+          "pool": "Piscină",
+          "equipment": "Echipamente"
+        }
+      },
+      "garden": {
+        "title": "Grădină, vreme",
+        "data": {
+          "list__soil": "Umiditatea solului",
+          "list__watering": "Udare",
+          "list__plants": "Plante",
+          "todo": "Listă de sarcini",
+          "garden__harvest": "Recoltare",
+          "weather": "Vreme",
+          "outside": "Temperatura exterioară"
+        }
+      },
+      "greenhouse": {
+        "title": "Seră, compost",
+        "data": {
+          "greenhouse__temperature": "Seră: temperatură",
+          "greenhouse__humidity": "Seră: umiditate",
+          "greenhouse__soil_moisture": "Seră: umiditatea solului",
+          "greenhouse__illuminance": "Seră: lumină",
+          "greenhouse__vent": "Seră: fereastră",
+          "greenhouse__watering": "Seră: udare",
+          "compost__temperature": "Compost: miez",
+          "compost__moisture": "Compost: umiditate",
+          "compost__last_turned": "Compost: ultima întoarcere",
+          "compost__started": "Compost: început la"
+        }
+      },
+      "animals": {
+        "title": "Animale",
+        "data": {
+          "coop__door": "Coteț: ușă",
+          "coop__eggs": "Coteț: ouă azi",
+          "coop__feed": "Coteț: hrană",
+          "coop__water": "Coteț: apă",
+          "coop__temperature": "Coteț: temperatură",
+          "list__hives": "Stupi: greutate"
+        }
+      },
+      "pool": {
+        "title": "Piscină",
+        "data": {
+          "pool__water_temperature": "Temperatura apei",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Clor liber",
+          "pool__salt": "Sare",
+          "pool__pump": "Pompă",
+          "pool__heat_pump": "Pompă de căldură",
+          "pool__electrolyser": "Electrolizor",
+          "pool__light": "Lumină",
+          "pool__cover": "Prelată",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtrarea de azi",
+          "pool__filtration_target": "Obiectiv de filtrare",
+          "pool__power": "Putere",
+          "pool__energy": "Energie"
+        }
+      },
+      "equipment": {
+        "title": "Echipamente",
+        "data": {
+          "list__mowers": "Mașini de tuns iarba",
+          "list__pumps": "Pompe de apă",
+          "tank__level": "Rezervor de ploaie: nivel",
+          "tank__volume": "Rezervor de ploaie: volum",
+          "list__lights": "Lumini",
+          "list__batteries": "Baterii"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "De făcut",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alerte"
+          },
+          "tasks": {
+            "name": "Sarcini"
+          },
+          "badge": {
+            "name": "Contor în bara laterală"
+          }
+        }
+      }
+    }
+  }
+}
