@@ -1,6 +1,10 @@
-// Renders the sidebar panel with mock data (scripts/mock-states.mjs) and saves the README screenshots.
+// Renders the sidebar panel with mock data (scripts/mock-states.mjs) and saves the README screenshots and the GIFs of the
+// drawings that move (needs ffmpeg).
 // Usage: npm run screenshots (CHROMIUM_PATH=/path/to/chrome to use an installed browser)
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { alertStates, mockWS, NOW, states } from "./mock-states.mjs";
@@ -37,6 +41,22 @@ export const shots = [...TABS.map((file) => ({ file, tab: file.slice(6), width: 
   { ...s, file: `${s.file}-dark`, theme: "dark" },
 ]);
 
+// The drawings that move: the plan on an ordinary day, then the zones one by one, with something going on in them
+const now = (id, state) => ({ [id]: { ...states[id], state } });
+const working = { ...states, ...now("switch.greenhouse_drip", "on"), ...now("cover.coop_door", "opening") };
+export const gifs = [
+  { file: "panel-plan", tab: "overview", part: ".planin", size: 900 },
+  { file: "panel-greenhouse-watering", tab: "garden", part: '[data-b="greenhouse"] .pic', size: 560 },
+  { file: "panel-coop-opening", tab: "animals", part: '[data-b="coop"] .pic', size: 560 },
+  { file: "panel-hives-bees", tab: "animals", part: '[data-b="hives"] .pic', size: 560, day: true, ms: 4000 },
+  { file: "panel-pump-running", tab: "equipment", part: '[data-b="pump"] .pic', size: 560, ms: 4000 },
+].flatMap((s) => [
+  { ...s, width: 1280, working: s.tab !== "overview", theme: "light" },
+  { ...s, width: 1280, working: s.tab !== "overview", file: `${s.file}-dark`, theme: "dark" },
+]).filter((s) => !(s.day && s.theme === "dark")); // no bee out by night
+const GIF_MS = 4800; // two pecks of the hens, three rounds of the drops
+const GIF_FPS = 10;
+
 const pageHtml = (theme, width) => `<!doctype html><html><head><meta charset="utf-8">
 <style>
   :root { --primary-color: #03a9f4; ${Object.entries(THEMES[theme])
@@ -49,6 +69,20 @@ const pageHtml = (theme, width) => `<!doctype html><html><head><meta charset="ut
 // --disable-partial-raster: a repaint redraws whole tiles. With partial raster, only the changed area of a tile is
 // redrawn over its previous content, so anti-aliased edges depended on the frames drawn before (CI timing).
 const browser = await chromium.launch({ args: ["--disable-partial-raster"], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
+
+/** Every animation stopped on the same instant (animations: "disabled" only covers the CSS ones). */
+const freeze = (page, ms) =>
+  page.evaluate((t) => {
+    const root = document.querySelector("outdoor-panel").shadowRoot;
+    for (const svg of root.querySelectorAll("svg")) {
+      svg.pauseAnimations();
+      svg.setCurrentTime(t / 1000);
+    }
+    for (const a of root.getAnimations()) {
+      a.pause();
+      a.currentTime = t;
+    }
+  }, ms);
 
 async function open(s) {
   const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: s.width, height: 900 } });
@@ -82,16 +116,10 @@ async function open(s) {
       el.hass = hass;
       document.getElementById("root").appendChild(el);
     },
-    { s, states: s.alerts ? alertStates : states },
+    { s, states: s.alerts ? alertStates : s.working ? working : states },
   );
   await page.waitForTimeout(800);
-  // The SVG animations stopped on one picture (animations: "disabled" only covers the CSS ones)
-  await page.evaluate(() => {
-    for (const svg of document.querySelector("outdoor-panel").shadowRoot.querySelectorAll("svg")) {
-      svg.pauseAnimations();
-      svg.setCurrentTime(1);
-    }
-  });
+  await freeze(page, 1000);
   return page;
 }
 
@@ -104,6 +132,23 @@ for (const s of shots.filter((x) => !only.length || only.includes(x.file))) {
   // Rewritten only when the pixels change: an identical picture never shows up as a modified file.
   const written = writeIfChanged(`${out}${s.file}.png`, png);
   console.log(`screenshots/${s.file}.png${written ? "" : " (unchanged)"}`);
+  await page.close();
+}
+
+for (const s of gifs.filter((x) => !only.length || only.includes(x.file))) {
+  const page = await open(s);
+  const part = page.locator(s.part);
+  const dir = mkdtempSync(join(tmpdir(), "gif-"));
+  for (let i = 0; i < ((s.ms || GIF_MS) / 1000) * GIF_FPS; i++) {
+    await freeze(page, (i * 1000) / GIF_FPS);
+    await part.screenshot({ path: join(dir, `${String(i).padStart(3, "0")}.png`) });
+  }
+  const gif = join(dir, "out.gif");
+  const filter = `scale=${s.size}:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none`;
+  execFileSync("ffmpeg", ["-loglevel", "error", "-framerate", String(GIF_FPS), "-i", join(dir, "%03d.png"), "-vf", filter, "-loop", "0", gif]);
+  const written = writeIfChanged(`${out}${s.file}.gif`, readFileSync(gif));
+  console.log(`screenshots/${s.file}.gif${written ? "" : " (unchanged)"}`);
+  rmSync(dir, { recursive: true });
   await page.close();
 }
 
