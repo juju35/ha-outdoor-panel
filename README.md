@@ -12,13 +12,45 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/custom_components/outdoor_panel/brand/icon.png" alt="Outdoor Panel" width="120"></p>
 
-Home Assistant integration that adds an **Outdoor** panel to the sidebar: the vegetable garden, the greenhouse, the compost, the chicken coop, the beehives, the pool, the mower, the pumps, the watering and the frost on one page, with an illustrated plan of the garden and what there is to do today. It reads the entities you already have and needs no account of its own.
+<p align="center">
+  <a href="https://www.husqvarna.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/husqvarna.png" alt="Husqvarna Automower" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.worx.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/landroid.png" alt="Landroid Cloud" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.ecovacs.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/ecovacs.png" alt="Ecovacs" height="48"></a>&nbsp;&nbsp;
+  <a href="https://mammotion.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/mammotion.png" alt="Mammotion" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.gardena.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/gardena.png" alt="Gardena Bluetooth" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.hydrawise.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/hydrawise.png" alt="Hunter Hydrawise" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.link-tap.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/linktap.png" alt="LinkTap" height="48"></a>&nbsp;&nbsp;
+  <a href="https://bhyve.orbitonline.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/bhyve.png" alt="Orbit B-hyve" height="48"></a>&nbsp;&nbsp;
+  <a href="https://iopool.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/iopool.png" alt="iopool" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.pentair.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/screenlogic.png" alt="Pentair ScreenLogic" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.hayward.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/omnilogic.png" alt="Hayward OmniLogic" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.iaqualink.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/iaqualink.png" alt="Jandy iAquaLink" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.maytronics.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/mydolphin_plus.png" alt="MyDolphin Plus" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.ecowitt.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/ecowitt.png" alt="Ecowitt" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.mi.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/xiaomi_ble.png" alt="Xiaomi BLE" height="48"></a>&nbsp;&nbsp;
+  <a href="https://esphome.io"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/esphome.png" alt="ESPHome" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.shelly.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/shelly.png" alt="Shelly" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.home-assistant.io/integrations/zha/"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zha.png" alt="ZHA" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.zigbee2mqtt.io"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zigbee2mqtt.png" alt="Zigbee2MQTT" height="48"></a>&nbsp;&nbsp;
+  <a href="https://meteofrance.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/meteo_france.png" alt="Météo-France" height="48"></a>&nbsp;&nbsp;
+  <a href="https://openweathermap.org"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/openweathermap.png" alt="OpenWeatherMap" height="48"></a>
+</p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-overview.png" alt="Overview tab" width="600"></p>
+Home Assistant integration that adds an **Outdoor** panel to the sidebar: the vegetable garden, the greenhouse, the compost, the chicken coop, the beehives, the pool, the mower, the pumps, the watering and the frost on one page, with an illustrated plan of the garden and what there is to do today. It reads the entities you already have and needs no account of its own.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-outdoor-panel&category=integration)
 
+| Overview | Overview, dark |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-overview.png" alt="Overview tab" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-overview-dark.png" alt="Overview tab, dark" width="400"> |
+
 ## Features
+
+### Illustrated top bar and sidebar
+
+- **The top bar** draws your own zones, by day or by night with the theme, with the number of things to do; it folds into a compact bar while scrolling and on a phone
+- **The sidebar** carries the number of things to do on every page of Home Assistant, in red with an alert
+- 22 languages, light and dark themes, phone and desktop
 
 ### Overview
 
@@ -63,29 +95,34 @@ The compost to turn, a dry greenhouse and a pool out of its ranges are listed to
 
 ## Supported integrations
 
-The panel is not tied to a brand: it works with any integration providing these entities.
+The panel is not tied to a brand: it works with any integration providing these entities. Apart from the mower and the weather, an entity is found when its area, its device or its name says which zone it belongs to (see [Configuration](#configuration)).
 
-| Zone | Entities |
-|---|---|
-| Vegetable garden | Soil moisture `sensor`, `todo` list, harvest `input_number` or `counter` |
-| Greenhouse | Temperature, humidity, soil and light `sensor`, vent (`cover`, `fan`, `switch`), watering (`switch`, `valve`) |
-| Compost | Core temperature and moisture `sensor`, last turn (`input_datetime`, `input_button`), start (`input_datetime`) |
-| Chicken coop | Door (`cover`, `switch`, `lock`, `binary_sensor`), eggs (`counter`, `input_number`, `sensor`), feed and water `sensor` in % |
-| Beehives | One device per hive with a weight `sensor`, and its temperature, humidity and activity |
-| Pool | Water `sensor` (temperature, pH, ORP, chlorine, salt), pump, `climate`, light, `cover`, robot, electrolyser, power |
-| Mower | [`lawn_mower`](https://www.home-assistant.io/integrations/lawn_mower/) and the sensors of its device |
-| Water pumps | Pump `switch`, running `binary_sensor` or power `sensor`, and the pressure, flow and level of its device |
-| Watering | [`valve`](https://www.home-assistant.io/integrations/valve/) and irrigation `switch` |
-| Plants | [`plant`](https://www.home-assistant.io/integrations/plant/) entities in an outdoor area |
-| Weather | [`weather`](https://www.home-assistant.io/integrations/weather/) entity with forecasts |
+| Zone | Entities | Integrations, among others |
+|---|---|---|
+| Mower | [`lawn_mower`](https://www.home-assistant.io/integrations/lawn_mower/) and the battery, progress, next start and blades of its device | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/husqvarna.png" alt="" width="16"> [Husqvarna Automower](https://www.home-assistant.io/integrations/husqvarna_automower/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/landroid.png" alt="" width="16"> [Landroid Cloud](https://github.com/MTrab/landroid_cloud), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/ecovacs.png" alt="" width="16"> [Ecovacs](https://www.home-assistant.io/integrations/ecovacs/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/mammotion.png" alt="" width="16"> [Mammotion](https://github.com/mikey0000/Mammotion-HA) |
+| Pool | Water `sensor` (temperature, pH, ORP, chlorine, salt), pump `switch`, heat pump `climate`, light, `cover`, robot `vacuum` or `switch`, electrolyser, power | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/iopool.png" alt="" width="16"> [iopool](https://github.com/mguyard/hass-iopool), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/screenlogic.png" alt="" width="16"> [Pentair ScreenLogic](https://www.home-assistant.io/integrations/screenlogic/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/omnilogic.png" alt="" width="16"> [Hayward OmniLogic](https://www.home-assistant.io/integrations/omnilogic/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/iaqualink.png" alt="" width="16"> [Jandy iAquaLink](https://www.home-assistant.io/integrations/iaqualink/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/mydolphin_plus.png" alt="" width="16"> [MyDolphin Plus](https://github.com/sh00t2kill/dolphin-robot), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/esphome.png" alt="" width="16"> [ESPHome](https://www.home-assistant.io/integrations/esphome/) |
+| Watering | [`valve`](https://www.home-assistant.io/integrations/valve/) and irrigation `switch` | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/gardena.png" alt="" width="16"> [Gardena Bluetooth](https://www.home-assistant.io/integrations/gardena_bluetooth/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/hydrawise.png" alt="" width="16"> [Hunter Hydrawise](https://www.home-assistant.io/integrations/hydrawise/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/linktap.png" alt="" width="16"> [LinkTap](https://github.com/sh00t2kill/linktap_local_http_component), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/bhyve.png" alt="" width="16"> [Orbit B-hyve](https://github.com/sebr/bhyve-home-assistant), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/shelly.png" alt="" width="16"> [Shelly](https://www.home-assistant.io/integrations/shelly/) |
+| Vegetable garden | Soil moisture `sensor`, [`todo`](https://www.home-assistant.io/integrations/todo/) list, harvest `input_number` or `counter` | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/ecowitt.png" alt="" width="16"> [Ecowitt](https://www.home-assistant.io/integrations/ecowitt/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/xiaomi_ble.png" alt="" width="16"> [Xiaomi BLE](https://www.home-assistant.io/integrations/xiaomi_ble/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zha.png" alt="" width="16"> [ZHA](https://www.home-assistant.io/integrations/zha/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zigbee2mqtt.png" alt="" width="16"> [Zigbee2MQTT](https://www.zigbee2mqtt.io), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/esphome.png" alt="" width="16"> [ESPHome](https://www.home-assistant.io/integrations/esphome/) |
+| Greenhouse | Temperature, humidity, soil and light `sensor`, vent (`cover`, `fan`, `switch`), watering (`switch`, `valve`) | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zha.png" alt="" width="16"> [ZHA](https://www.home-assistant.io/integrations/zha/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zigbee2mqtt.png" alt="" width="16"> [Zigbee2MQTT](https://www.zigbee2mqtt.io), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/shelly.png" alt="" width="16"> [Shelly](https://www.home-assistant.io/integrations/shelly/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/esphome.png" alt="" width="16"> [ESPHome](https://www.home-assistant.io/integrations/esphome/) |
+| Compost | Core temperature and moisture `sensor`, last turn (`input_datetime`, `input_button`), start (`input_datetime`) | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/ecowitt.png" alt="" width="16"> [Ecowitt](https://www.home-assistant.io/integrations/ecowitt/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zha.png" alt="" width="16"> [ZHA](https://www.home-assistant.io/integrations/zha/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/esphome.png" alt="" width="16"> [ESPHome](https://www.home-assistant.io/integrations/esphome/) |
+| Chicken coop | Door (`cover`, `switch`, `lock`, `binary_sensor`), eggs (`counter`, `input_number`, `sensor`), feed and water `sensor` in % | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/esphome.png" alt="" width="16"> [ESPHome](https://www.home-assistant.io/integrations/esphome/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zha.png" alt="" width="16"> [ZHA](https://www.home-assistant.io/integrations/zha/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zigbee2mqtt.png" alt="" width="16"> [Zigbee2MQTT](https://www.zigbee2mqtt.io) |
+| Beehives | One device per hive with a weight `sensor`, and its temperature, humidity and activity | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/esphome.png" alt="" width="16"> [ESPHome](https://www.home-assistant.io/integrations/esphome/) |
+| Water pumps | Pump `switch`, running `binary_sensor` or power `sensor`, and the pressure, flow and level of its device | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/shelly.png" alt="" width="16"> [Shelly](https://www.home-assistant.io/integrations/shelly/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/esphome.png" alt="" width="16"> [ESPHome](https://www.home-assistant.io/integrations/esphome/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zha.png" alt="" width="16"> [ZHA](https://www.home-assistant.io/integrations/zha/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/zigbee2mqtt.png" alt="" width="16"> [Zigbee2MQTT](https://www.zigbee2mqtt.io) |
+| Rain tank | Level `sensor` in %, or volume in L, m³ or gal | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/esphome.png" alt="" width="16"> [ESPHome](https://www.home-assistant.io/integrations/esphome/) |
+| Plants | [`plant`](https://www.home-assistant.io/integrations/plant/) entities in an outdoor area | [Plant](https://www.home-assistant.io/integrations/plant/), with <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/xiaomi_ble.png" alt="" width="16"> [Xiaomi BLE](https://www.home-assistant.io/integrations/xiaomi_ble/) |
+| Lights and batteries | `light` entities and battery `sensor`s outside | Any |
+| Weather | [`weather`](https://www.home-assistant.io/integrations/weather/) entity with forecasts | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/meteo_france.png" alt="" width="16"> [Météo-France](https://www.home-assistant.io/integrations/meteo_france/), <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/openweathermap.png" alt="" width="16"> [OpenWeatherMap](https://www.home-assistant.io/integrations/openweathermap/) |
 
 ## Prerequisites
 
-Home Assistant 2026.11 or later. The panel shows what it finds and leaves the rest out. The curves and the day outside need the [recorder](https://www.home-assistant.io/integrations/recorder/) (on by default).
-
-## Installation
+- Home Assistant 2026.11 or later
+- At least one outdoor device; the panel shows what it finds and leaves the rest out
+- The [recorder](https://www.home-assistant.io/integrations/recorder/) (on by default), for the curves and the day outside
+- The [Home Assistant app](https://companion.home-assistant.io/) on the phones to notify
 
 <!-- ha-marketplace:exclude-start -->
+## Installation
+
 ### Via the Marketplace (recommended)
 
 Click the button below to add the repository directly:
@@ -98,24 +135,37 @@ Or manually:
 
 1. Open **Settings → Marketplace → Add from link** (top right; this needs a GitHub account connected)
 2. Add `https://github.com/juju35/ha-outdoor-panel` — Type: **Integration**
-3. Open **Outdoor Panel** and click **Install**, then restart Home Assistant
-<!-- ha-marketplace:exclude-end -->
+3. Open **Outdoor Panel** and click **Install**
+4. Restart Home Assistant
 
-Then **Settings → Devices & services → Add integration → Outdoor Panel**: the **Outdoor** entry appears in the sidebar. The integration serves the panel itself; nothing to add under `/local/community/` or in the dashboard resources.
-
-<!-- ha-marketplace:exclude-start -->
 ### Manual
 
 1. Download `outdoor_panel.zip` from the [latest release](https://github.com/juju35/ha-outdoor-panel/releases/latest)
 2. Extract it to `/config/custom_components/outdoor_panel/`
-3. Restart Home Assistant and add the **Outdoor Panel** integration
+3. Restart Home Assistant
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=outdoor_panel)
+
+**Settings → Devices & services → Add integration → Outdoor Panel**: the **Outdoor** entry appears in the sidebar. The integration serves the panel itself; nothing to add under `/local/community/` or in the dashboard resources.
+
 Nothing to write: an entity belongs to a zone when its **area**, its **device** or its **own name** says so (Garden, Pool, Greenhouse, Chicken coop…), in any of the 22 languages of the panel. Give your outdoor devices such an area and they appear.
 
-To choose them yourself, open **Settings → Devices & services → Outdoor Panel → Configure**: one step for the garden and the weather, the greenhouse and the compost, the animals, the pool, and the equipment. A field left empty keeps what the panel finds.
+### Entities by hand
+
+To choose them yourself, open **Settings → Devices & services → Outdoor Panel → Configure**. A field left empty keeps what the panel finds.
+
+| Step | What it sets |
+|---|---|
+| Garden, weather | Soil moisture, watering, plants, to-do list, harvest, weather, outdoor temperature |
+| Greenhouse, compost | Greenhouse: temperature, humidity, soil moisture, light, vent, watering. Compost: core temperature, moisture, last turned, started on |
+| Animals | Chicken coop: door, eggs today, feed, water, temperature. Beehives: the weight of each hive |
+| Pool | Water temperature, pH, ORP, free chlorine, salt, pump, heat pump, electrolyser, light, cover, robot, filtration today and its target, power, energy |
+| Equipment | Mowers, water pumps, level and volume of the rain tank, lights, batteries |
+
+### Settings
 
 The panel's **Settings** tab, for administrators:
 
@@ -149,6 +199,10 @@ automation:
           entity_id: cover.coop_door
 ```
 
+### Diagnostics
+
+To report a problem, download the diagnostics from **Settings → Devices & services → Outdoor Panel → ⋮ → Download diagnostics** and attach them to the issue. They hold the zones and the entities found, the settings and the things to do, but no name of a phone.
+
 ## Screenshots
 
 The **Outdoor** entry of the sidebar, at `/outdoor`.
@@ -163,6 +217,25 @@ The **Outdoor** entry of the sidebar, at `/outdoor`.
 | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-settings.png" alt="Settings tab" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-settings-dark.png" alt="Settings tab, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-alerts.png" alt="Overview tab with alerts" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-alerts-dark.png" alt="Overview tab with alerts, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-phone.png" alt="Overview tab on a phone" width="240"> | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-phone-dark.png" alt="Overview tab on a phone, dark" width="240"> |
+
+### Animations
+
+The drawings follow the devices.
+
+**The plan**: the hens peck, the bees fly around the hives, the wheels of the mower turn while it mows, and so does the fan of the heat pump.
+
+| Light | Dark |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-plan.gif" alt="The plan" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-plan-dark.gif" alt="The plan, dark" width="400"> |
+
+**Greenhouse**: the drops fall while the watering is on. **Chicken coop**: the door slides while it opens or closes. **Pump**: the water runs while it is on. **Beehives**: the bees are out by day only.
+
+| Light | Dark |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-greenhouse-watering.gif" alt="Greenhouse, watering on" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-greenhouse-watering-dark.gif" alt="Greenhouse, watering on, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-coop-opening.gif" alt="The door of the chicken coop opens" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-coop-opening-dark.gif" alt="The door of the chicken coop opens, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-pump-running.gif" alt="The pump runs" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-pump-running-dark.gif" alt="The pump runs, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/screenshots/panel-hives-bees.gif" alt="The bees around the hives" width="400"> |  |
 
 ## How it works
 
@@ -184,7 +257,7 @@ logger:
 npm ci
 npm run build          # assembles src/ into custom_components/outdoor_panel/frontend/
 npm test               # node --test test/*.test.mjs
-npm run screenshots    # renders screenshots/ with the mock data of scripts/mock-states.mjs
+npm run screenshots    # renders screenshots/ with the mock data of scripts/mock-states.mjs (the GIFs need ffmpeg)
 pip install -r requirements_test.txt && pytest
 ```
 
@@ -192,8 +265,9 @@ The panel is made of ES modules in `src/outdoor-panel/` (the drawings in `art-*.
 
 ### Releasing
 
-1. Set the version in `custom_components/outdoor_panel/manifest.json`, `custom_components/outdoor_panel/const.py`, `src/outdoor-panel/core.js` (`OUTDOOR_PANEL_VERSION`), `package.json` and `package-lock.json`, and add its section to `CHANGELOG.md`
-2. Merge the `feat` or `fix` pull request: the Release workflow builds `outdoor_panel.zip`, tags and publishes it
+1. Set the version in `custom_components/outdoor_panel/manifest.json`, `custom_components/outdoor_panel/const.py`, `src/outdoor-panel/core.js` (`OUTDOOR_PANEL_VERSION`), `package.json` and `package-lock.json` (`npm install`)
+2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-outdoor-panel/blob/main/CHANGELOG.md)
+3. Merge a `feat` or `fix` pull request: the **Release** workflow builds `outdoor_panel.zip`, creates the tag and the GitHub release with the changelog sections as notes
 
 ## Translations
 
