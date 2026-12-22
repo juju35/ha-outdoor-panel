@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Dodaje panel Napolju u bočnu traku: bašta, životinje, bazen i oprema. Sve se pronalazi po oblastima i nazivima uređaja; entitete možete sami izabrati u opcijama."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel je već podešen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Izaberi entitete",
+        "description": "Prazno polje zadržava ono što panel sam pronađe.",
+        "menu_options": {
+          "garden": "Bašta, vreme",
+          "greenhouse": "Staklenik, kompost",
+          "animals": "Životinje",
+          "pool": "Bazen",
+          "equipment": "Oprema"
+        }
+      },
+      "garden": {
+        "title": "Bašta, vreme",
+        "data": {
+          "list__soil": "Vlažnost zemljišta",
+          "list__watering": "Zalivanje",
+          "list__plants": "Biljke",
+          "todo": "Lista zadataka",
+          "garden__harvest": "Berba",
+          "weather": "Vreme",
+          "outside": "Spoljna temperatura"
+        }
+      },
+      "greenhouse": {
+        "title": "Staklenik, kompost",
+        "data": {
+          "greenhouse__temperature": "Staklenik: temperatura",
+          "greenhouse__humidity": "Staklenik: vlažnost",
+          "greenhouse__soil_moisture": "Staklenik: vlažnost zemljišta",
+          "greenhouse__illuminance": "Staklenik: svetlost",
+          "greenhouse__vent": "Staklenik: otvor",
+          "greenhouse__watering": "Staklenik: zalivanje",
+          "compost__temperature": "Kompost: jezgro",
+          "compost__moisture": "Kompost: vlažnost",
+          "compost__last_turned": "Kompost: poslednje prevrtanje",
+          "compost__started": "Kompost: započeto"
+        }
+      },
+      "animals": {
+        "title": "Životinje",
+        "data": {
+          "coop__door": "Kokošinjac: vrata",
+          "coop__eggs": "Kokošinjac: jaja danas",
+          "coop__feed": "Kokošinjac: hrana",
+          "coop__water": "Kokošinjac: voda",
+          "coop__temperature": "Kokošinjac: temperatura",
+          "list__hives": "Košnice: težina"
+        }
+      },
+      "pool": {
+        "title": "Bazen",
+        "data": {
+          "pool__water_temperature": "Temperatura vode",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Slobodni hlor",
+          "pool__salt": "So",
+          "pool__pump": "Pumpa",
+          "pool__heat_pump": "Toplotna pumpa",
+          "pool__electrolyser": "Elektrolizer",
+          "pool__light": "Svetlost",
+          "pool__cover": "Pokrivač",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtracija danas",
+          "pool__filtration_target": "Cilj filtracije",
+          "pool__power": "Snaga",
+          "pool__energy": "Energija"
+        }
+      },
+      "equipment": {
+        "title": "Oprema",
+        "data": {
+          "list__mowers": "Kosilice",
+          "list__pumps": "Pumpe za vodu",
+          "tank__level": "Rezervoar za kišnicu: nivo",
+          "tank__volume": "Rezervoar za kišnicu: zapremina",
+          "list__lights": "Svetla",
+          "list__batteries": "Baterije"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Za uraditi",
+        "state_attributes": {
+          "alerts": {
+            "name": "Upozorenja"
+          },
+          "tasks": {
+            "name": "Zadaci"
+          },
+          "badge": {
+            "name": "Brojač u bočnoj traci"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Προσθέτει τον πίνακα Εξωτερικός χώρος στην πλαϊνή γραμμή: κήπος, ζώα, πισίνα και εξοπλισμός. Όλα βρίσκονται από τις περιοχές και τα ονόματα των συσκευών σας· μπορείτε να επιλέξετε εσείς τις οντότητες στις επιλογές."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Το Outdoor Panel έχει ήδη ρυθμιστεί."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Επιλογή οντοτήτων",
+        "description": "Ένα κενό πεδίο διατηρεί ό,τι βρίσκει μόνος του ο πίνακας.",
+        "menu_options": {
+          "garden": "Κήπος, καιρός",
+          "greenhouse": "Θερμοκήπιο, κομπόστ",
+          "animals": "Ζώα",
+          "pool": "Πισίνα",
+          "equipment": "Εξοπλισμός"
+        }
+      },
+      "garden": {
+        "title": "Κήπος, καιρός",
+        "data": {
+          "list__soil": "Υγρασία εδάφους",
+          "list__watering": "Πότισμα",
+          "list__plants": "Φυτά",
+          "todo": "Λίστα εργασιών",
+          "garden__harvest": "Συγκομιδή",
+          "weather": "Καιρός",
+          "outside": "Εξωτερική θερμοκρασία"
+        }
+      },
+      "greenhouse": {
+        "title": "Θερμοκήπιο, κομπόστ",
+        "data": {
+          "greenhouse__temperature": "Θερμοκήπιο: θερμοκρασία",
+          "greenhouse__humidity": "Θερμοκήπιο: υγρασία",
+          "greenhouse__soil_moisture": "Θερμοκήπιο: υγρασία εδάφους",
+          "greenhouse__illuminance": "Θερμοκήπιο: φως",
+          "greenhouse__vent": "Θερμοκήπιο: άνοιγμα",
+          "greenhouse__watering": "Θερμοκήπιο: πότισμα",
+          "compost__temperature": "Κομπόστ: πυρήνας",
+          "compost__moisture": "Κομπόστ: υγρασία",
+          "compost__last_turned": "Κομπόστ: τελευταίο γύρισμα",
+          "compost__started": "Κομπόστ: έναρξη"
+        }
+      },
+      "animals": {
+        "title": "Ζώα",
+        "data": {
+          "coop__door": "Κοτέτσι: πόρτα",
+          "coop__eggs": "Κοτέτσι: αυγά σήμερα",
+          "coop__feed": "Κοτέτσι: τροφή",
+          "coop__water": "Κοτέτσι: νερό",
+          "coop__temperature": "Κοτέτσι: θερμοκρασία",
+          "list__hives": "Κυψέλες: βάρος"
+        }
+      },
+      "pool": {
+        "title": "Πισίνα",
+        "data": {
+          "pool__water_temperature": "Θερμοκρασία νερού",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Ελεύθερο χλώριο",
+          "pool__salt": "Αλάτι",
+          "pool__pump": "Αντλία",
+          "pool__heat_pump": "Αντλία θερμότητας",
+          "pool__electrolyser": "Ηλεκτρόλυση",
+          "pool__light": "Φως",
+          "pool__cover": "Κάλυμμα",
+          "pool__robot": "Ρομπότ",
+          "pool__filtration_time": "Φιλτράρισμα σήμερα",
+          "pool__filtration_target": "Στόχος φιλτραρίσματος",
+          "pool__power": "Ισχύς",
+          "pool__energy": "Ενέργεια"
+        }
+      },
+      "equipment": {
+        "title": "Εξοπλισμός",
+        "data": {
+          "list__mowers": "Χλοοκοπτικά",
+          "list__pumps": "Αντλίες νερού",
+          "tank__level": "Δεξαμενή βρόχινου νερού: στάθμη",
+          "tank__volume": "Δεξαμενή βρόχινου νερού: όγκος",
+          "list__lights": "Φώτα",
+          "list__batteries": "Μπαταρίες"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Προς εκτέλεση",
+        "state_attributes": {
+          "alerts": {
+            "name": "Ειδοποιήσεις"
+          },
+          "tasks": {
+            "name": "Εργασίες"
+          },
+          "badge": {
+            "name": "Μετρητής στην πλαϊνή γραμμή"
+          }
+        }
+      }
+    }
+  }
+}

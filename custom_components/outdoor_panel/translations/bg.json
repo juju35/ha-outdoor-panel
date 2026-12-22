@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Добавя панела Навън в страничната лента: градина, животни, басейн и оборудване. Всичко се намира по зоните и имената на устройствата; можете сами да изберете обектите в опциите."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel вече е настроен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Избор на обекти",
+        "description": "Празно поле запазва това, което панелът намира сам.",
+        "menu_options": {
+          "garden": "Градина, време",
+          "greenhouse": "Оранжерия, компост",
+          "animals": "Животни",
+          "pool": "Басейн",
+          "equipment": "Оборудване"
+        }
+      },
+      "garden": {
+        "title": "Градина, време",
+        "data": {
+          "list__soil": "Влажност на почвата",
+          "list__watering": "Поливане",
+          "list__plants": "Растения",
+          "todo": "Списък със задачи",
+          "garden__harvest": "Прибиране",
+          "weather": "Време",
+          "outside": "Външна температура"
+        }
+      },
+      "greenhouse": {
+        "title": "Оранжерия, компост",
+        "data": {
+          "greenhouse__temperature": "Оранжерия: температура",
+          "greenhouse__humidity": "Оранжерия: влажност",
+          "greenhouse__soil_moisture": "Оранжерия: влажност на почвата",
+          "greenhouse__illuminance": "Оранжерия: светлина",
+          "greenhouse__vent": "Оранжерия: прозорец",
+          "greenhouse__watering": "Оранжерия: поливане",
+          "compost__temperature": "Компост: ядро",
+          "compost__moisture": "Компост: влажност",
+          "compost__last_turned": "Компост: последно обръщане",
+          "compost__started": "Компост: започнат на"
+        }
+      },
+      "animals": {
+        "title": "Животни",
+        "data": {
+          "coop__door": "Курник: врата",
+          "coop__eggs": "Курник: яйца днес",
+          "coop__feed": "Курник: храна",
+          "coop__water": "Курник: вода",
+          "coop__temperature": "Курник: температура",
+          "list__hives": "Кошери: тегло"
+        }
+      },
+      "pool": {
+        "title": "Басейн",
+        "data": {
+          "pool__water_temperature": "Температура на водата",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Свободен хлор",
+          "pool__salt": "Сол",
+          "pool__pump": "Помпа",
+          "pool__heat_pump": "Термопомпа",
+          "pool__electrolyser": "Електролизер",
+          "pool__light": "Светлина",
+          "pool__cover": "Покривало",
+          "pool__robot": "Робот",
+          "pool__filtration_time": "Филтрация днес",
+          "pool__filtration_target": "Цел на филтрирането",
+          "pool__power": "Мощност",
+          "pool__energy": "Енергия"
+        }
+      },
+      "equipment": {
+        "title": "Оборудване",
+        "data": {
+          "list__mowers": "Косачки",
+          "list__pumps": "Водни помпи",
+          "tank__level": "Резервоар за дъждовна вода: ниво",
+          "tank__volume": "Резервоар за дъждовна вода: обем",
+          "list__lights": "Осветление",
+          "list__batteries": "Батерии"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "За вършене",
+        "state_attributes": {
+          "alerts": {
+            "name": "Предупреждения"
+          },
+          "tasks": {
+            "name": "Задачи"
+          },
+          "badge": {
+            "name": "Брояч в страничната лента"
+          }
+        }
+      }
+    }
+  }
+}

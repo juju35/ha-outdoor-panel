@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Dodaje panel Na zewnątrz do paska bocznego: ogród, zwierzęta, basen i sprzęt. Wszystko jest znajdowane na podstawie obszarów i nazw urządzeń; encje możesz wybrać samodzielnie w opcjach."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Wybierz encje",
+        "description": "Puste pole zachowuje to, co panel znajduje sam.",
+        "menu_options": {
+          "garden": "Ogród, pogoda",
+          "greenhouse": "Szklarnia, kompost",
+          "animals": "Zwierzęta",
+          "pool": "Basen",
+          "equipment": "Wyposażenie"
+        }
+      },
+      "garden": {
+        "title": "Ogród, pogoda",
+        "data": {
+          "list__soil": "Wilgotność gleby",
+          "list__watering": "Podlewanie",
+          "list__plants": "Rośliny",
+          "todo": "Lista zadań",
+          "garden__harvest": "Zbiór",
+          "weather": "Pogoda",
+          "outside": "Temperatura zewnętrzna"
+        }
+      },
+      "greenhouse": {
+        "title": "Szklarnia, kompost",
+        "data": {
+          "greenhouse__temperature": "Szklarnia: temperatura",
+          "greenhouse__humidity": "Szklarnia: wilgotność",
+          "greenhouse__soil_moisture": "Szklarnia: wilgotność gleby",
+          "greenhouse__illuminance": "Szklarnia: światło",
+          "greenhouse__vent": "Szklarnia: wietrznik",
+          "greenhouse__watering": "Szklarnia: podlewanie",
+          "compost__temperature": "Kompost: rdzeń",
+          "compost__moisture": "Kompost: wilgotność",
+          "compost__last_turned": "Kompost: ostatnie przerzucenie",
+          "compost__started": "Kompost: rozpoczęto"
+        }
+      },
+      "animals": {
+        "title": "Zwierzęta",
+        "data": {
+          "coop__door": "Kurnik: drzwi",
+          "coop__eggs": "Kurnik: jaja dziś",
+          "coop__feed": "Kurnik: pasza",
+          "coop__water": "Kurnik: woda",
+          "coop__temperature": "Kurnik: temperatura",
+          "list__hives": "Ule: waga"
+        }
+      },
+      "pool": {
+        "title": "Basen",
+        "data": {
+          "pool__water_temperature": "Temperatura wody",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Wolny chlor",
+          "pool__salt": "Sól",
+          "pool__pump": "Pompa",
+          "pool__heat_pump": "Pompa ciepła",
+          "pool__electrolyser": "Elektrolizer",
+          "pool__light": "Światło",
+          "pool__cover": "Przykrycie",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtracja dziś",
+          "pool__filtration_target": "Cel filtracji",
+          "pool__power": "Moc",
+          "pool__energy": "Energia"
+        }
+      },
+      "equipment": {
+        "title": "Wyposażenie",
+        "data": {
+          "list__mowers": "Kosiarki",
+          "list__pumps": "Pompy wody",
+          "tank__level": "Zbiornik na deszczówkę: poziom",
+          "tank__volume": "Zbiornik na deszczówkę: pojemność",
+          "list__lights": "Światła",
+          "list__batteries": "Baterie"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Do zrobienia",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alerty"
+          },
+          "tasks": {
+            "name": "Zadania"
+          },
+          "badge": {
+            "name": "Licznik na pasku bocznym"
+          }
+        }
+      }
+    }
+  }
+}

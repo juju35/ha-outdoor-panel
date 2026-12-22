@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Voegt het paneel Buiten toe aan de zijbalk: tuin, dieren, zwembad en apparatuur. Alles wordt gevonden via de ruimtes en namen van je apparaten; je kunt de entiteiten zelf kiezen in de opties."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Entiteiten kiezen",
+        "description": "Een leeg veld behoudt wat het paneel zelf vindt.",
+        "menu_options": {
+          "garden": "Tuin, weer",
+          "greenhouse": "Kas, compost",
+          "animals": "Dieren",
+          "pool": "Zwembad",
+          "equipment": "Apparatuur"
+        }
+      },
+      "garden": {
+        "title": "Tuin, weer",
+        "data": {
+          "list__soil": "Bodemvocht",
+          "list__watering": "Beregening",
+          "list__plants": "Planten",
+          "todo": "Takenlijst",
+          "garden__harvest": "Oogsten",
+          "weather": "Weer",
+          "outside": "Buitentemperatuur"
+        }
+      },
+      "greenhouse": {
+        "title": "Kas, compost",
+        "data": {
+          "greenhouse__temperature": "Kas: temperatuur",
+          "greenhouse__humidity": "Kas: luchtvochtigheid",
+          "greenhouse__soil_moisture": "Kas: bodemvocht",
+          "greenhouse__illuminance": "Kas: licht",
+          "greenhouse__vent": "Kas: luchtraam",
+          "greenhouse__watering": "Kas: beregening",
+          "compost__temperature": "Compost: kern",
+          "compost__moisture": "Compost: vocht",
+          "compost__last_turned": "Compost: laatst omgezet",
+          "compost__started": "Compost: gestart op"
+        }
+      },
+      "animals": {
+        "title": "Dieren",
+        "data": {
+          "coop__door": "Kippenhok: deur",
+          "coop__eggs": "Kippenhok: eieren vandaag",
+          "coop__feed": "Kippenhok: voer",
+          "coop__water": "Kippenhok: water",
+          "coop__temperature": "Kippenhok: temperatuur",
+          "list__hives": "Bijenkasten: gewicht"
+        }
+      },
+      "pool": {
+        "title": "Zwembad",
+        "data": {
+          "pool__water_temperature": "Watertemperatuur",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Vrij chloor",
+          "pool__salt": "Zout",
+          "pool__pump": "Pomp",
+          "pool__heat_pump": "Warmtepomp",
+          "pool__electrolyser": "Zoutelektrolyse",
+          "pool__light": "Licht",
+          "pool__cover": "Afdekking",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtratie vandaag",
+          "pool__filtration_target": "Filterdoel",
+          "pool__power": "Vermogen",
+          "pool__energy": "Energie"
+        }
+      },
+      "equipment": {
+        "title": "Apparatuur",
+        "data": {
+          "list__mowers": "Maaiers",
+          "list__pumps": "Waterpompen",
+          "tank__level": "Regenton: niveau",
+          "tank__volume": "Regenton: volume",
+          "list__lights": "Lampen",
+          "list__batteries": "Batterijen"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Te doen",
+        "state_attributes": {
+          "alerts": {
+            "name": "Waarschuwingen"
+          },
+          "tasks": {
+            "name": "Taken"
+          },
+          "badge": {
+            "name": "Teller in de zijbalk"
+          }
+        }
+      }
+    }
+  }
+}

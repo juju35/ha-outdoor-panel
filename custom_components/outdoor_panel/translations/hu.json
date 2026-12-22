@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Hozzáadja a Kültér panelt az oldalsávhoz: kert, állatok, medence és felszerelés. Minden az eszközök területe és neve alapján található meg; az entitásokat te is kiválaszthatod a beállításokban."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Az Outdoor Panel már be van állítva."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Entitások kiválasztása",
+        "description": "Az üresen hagyott mező megtartja, amit a panel magától talál.",
+        "menu_options": {
+          "garden": "Kert, időjárás",
+          "greenhouse": "Üvegház, komposzt",
+          "animals": "Állatok",
+          "pool": "Medence",
+          "equipment": "Berendezések"
+        }
+      },
+      "garden": {
+        "title": "Kert, időjárás",
+        "data": {
+          "list__soil": "Talajnedvesség",
+          "list__watering": "Öntözés",
+          "list__plants": "Növények",
+          "todo": "Teendőlista",
+          "garden__harvest": "Szüret",
+          "weather": "Időjárás",
+          "outside": "Külső hőmérséklet"
+        }
+      },
+      "greenhouse": {
+        "title": "Üvegház, komposzt",
+        "data": {
+          "greenhouse__temperature": "Üvegház: hőmérséklet",
+          "greenhouse__humidity": "Üvegház: páratartalom",
+          "greenhouse__soil_moisture": "Üvegház: talajnedvesség",
+          "greenhouse__illuminance": "Üvegház: fény",
+          "greenhouse__vent": "Üvegház: szellőző",
+          "greenhouse__watering": "Üvegház: öntözés",
+          "compost__temperature": "Komposzt: mag",
+          "compost__moisture": "Komposzt: nedvesség",
+          "compost__last_turned": "Komposzt: utoljára átforgatva",
+          "compost__started": "Komposzt: kezdete"
+        }
+      },
+      "animals": {
+        "title": "Állatok",
+        "data": {
+          "coop__door": "Tyúkól: ajtó",
+          "coop__eggs": "Tyúkól: mai tojások",
+          "coop__feed": "Tyúkól: takarmány",
+          "coop__water": "Tyúkól: víz",
+          "coop__temperature": "Tyúkól: hőmérséklet",
+          "list__hives": "Kaptárak: súly"
+        }
+      },
+      "pool": {
+        "title": "Medence",
+        "data": {
+          "pool__water_temperature": "Vízhőmérséklet",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Szabad klór",
+          "pool__salt": "Só",
+          "pool__pump": "Szivattyú",
+          "pool__heat_pump": "Hőszivattyú",
+          "pool__electrolyser": "Sóbontó",
+          "pool__light": "Fény",
+          "pool__cover": "Takarás",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Mai szűrés",
+          "pool__filtration_target": "Szűrési cél",
+          "pool__power": "Teljesítmény",
+          "pool__energy": "Energia"
+        }
+      },
+      "equipment": {
+        "title": "Berendezések",
+        "data": {
+          "list__mowers": "Fűnyírók",
+          "list__pumps": "Vízszivattyúk",
+          "tank__level": "Esővíztartály: szint",
+          "tank__volume": "Esővíztartály: térfogat",
+          "list__lights": "Lámpák",
+          "list__batteries": "Elemek"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Teendők",
+        "state_attributes": {
+          "alerts": {
+            "name": "Riasztások"
+          },
+          "tasks": {
+            "name": "Feladatok"
+          },
+          "badge": {
+            "name": "Számláló az oldalsávon"
+          }
+        }
+      }
+    }
+  }
+}

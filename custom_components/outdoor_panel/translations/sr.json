@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Додаје панел Напољу у бочну траку: башта, животиње, базен и опрема. Све се проналази по областима и називима уређаја; ентитете можете сами изабрати у опцијама."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel је већ подешен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Изабери ентитете",
+        "description": "Празно поље задржава оно што панел сам пронађе.",
+        "menu_options": {
+          "garden": "Башта, време",
+          "greenhouse": "Стакленик, компост",
+          "animals": "Животиње",
+          "pool": "Базен",
+          "equipment": "Опрема"
+        }
+      },
+      "garden": {
+        "title": "Башта, време",
+        "data": {
+          "list__soil": "Влажност земљишта",
+          "list__watering": "Заливање",
+          "list__plants": "Биљке",
+          "todo": "Листа задатака",
+          "garden__harvest": "Берба",
+          "weather": "Време",
+          "outside": "Спољна температура"
+        }
+      },
+      "greenhouse": {
+        "title": "Стакленик, компост",
+        "data": {
+          "greenhouse__temperature": "Стакленик: температура",
+          "greenhouse__humidity": "Стакленик: влажност",
+          "greenhouse__soil_moisture": "Стакленик: влажност земљишта",
+          "greenhouse__illuminance": "Стакленик: светлост",
+          "greenhouse__vent": "Стакленик: отвор",
+          "greenhouse__watering": "Стакленик: заливање",
+          "compost__temperature": "Компост: језгро",
+          "compost__moisture": "Компост: влажност",
+          "compost__last_turned": "Компост: последње превртање",
+          "compost__started": "Компост: започето"
+        }
+      },
+      "animals": {
+        "title": "Животиње",
+        "data": {
+          "coop__door": "Кокошињац: врата",
+          "coop__eggs": "Кокошињац: јаја данас",
+          "coop__feed": "Кокошињац: храна",
+          "coop__water": "Кокошињац: вода",
+          "coop__temperature": "Кокошињац: температура",
+          "list__hives": "Кошнице: тежина"
+        }
+      },
+      "pool": {
+        "title": "Базен",
+        "data": {
+          "pool__water_temperature": "Температура воде",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Слободни хлор",
+          "pool__salt": "Со",
+          "pool__pump": "Пумпа",
+          "pool__heat_pump": "Топлотна пумпа",
+          "pool__electrolyser": "Електролизер",
+          "pool__light": "Светлост",
+          "pool__cover": "Покривач",
+          "pool__robot": "Робот",
+          "pool__filtration_time": "Филтрација данас",
+          "pool__filtration_target": "Циљ филтрације",
+          "pool__power": "Снага",
+          "pool__energy": "Енергија"
+        }
+      },
+      "equipment": {
+        "title": "Опрема",
+        "data": {
+          "list__mowers": "Косилице",
+          "list__pumps": "Пумпе за воду",
+          "tank__level": "Резервоар за кишницу: ниво",
+          "tank__volume": "Резервоар за кишницу: запремина",
+          "list__lights": "Светла",
+          "list__batteries": "Батерије"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "За урадити",
+        "state_attributes": {
+          "alerts": {
+            "name": "Упозорења"
+          },
+          "tasks": {
+            "name": "Задаци"
+          },
+          "badge": {
+            "name": "Бројач у бочној траци"
+          }
+        }
+      }
+    }
+  }
+}

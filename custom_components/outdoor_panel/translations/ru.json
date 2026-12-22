@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Добавляет на боковую панель раздел «На улице»: сад, животные, бассейн и оборудование. Всё находится по пространствам и названиям устройств; объекты можно выбрать самостоятельно в параметрах."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel уже настроен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Выбрать объекты",
+        "description": "Пустое поле сохраняет то, что панель находит сама.",
+        "menu_options": {
+          "garden": "Сад, погода",
+          "greenhouse": "Теплица, компост",
+          "animals": "Животные",
+          "pool": "Бассейн",
+          "equipment": "Оборудование"
+        }
+      },
+      "garden": {
+        "title": "Сад, погода",
+        "data": {
+          "list__soil": "Влажность почвы",
+          "list__watering": "Полив",
+          "list__plants": "Растения",
+          "todo": "Список дел",
+          "garden__harvest": "Сбор",
+          "weather": "Погода",
+          "outside": "Температура на улице"
+        }
+      },
+      "greenhouse": {
+        "title": "Теплица, компост",
+        "data": {
+          "greenhouse__temperature": "Теплица: температура",
+          "greenhouse__humidity": "Теплица: влажность",
+          "greenhouse__soil_moisture": "Теплица: влажность почвы",
+          "greenhouse__illuminance": "Теплица: освещённость",
+          "greenhouse__vent": "Теплица: форточка",
+          "greenhouse__watering": "Теплица: полив",
+          "compost__temperature": "Компост: ядро",
+          "compost__moisture": "Компост: влажность",
+          "compost__last_turned": "Компост: последнее переворачивание",
+          "compost__started": "Компост: начато"
+        }
+      },
+      "animals": {
+        "title": "Животные",
+        "data": {
+          "coop__door": "Курятник: дверь",
+          "coop__eggs": "Курятник: яйца сегодня",
+          "coop__feed": "Курятник: корм",
+          "coop__water": "Курятник: вода",
+          "coop__temperature": "Курятник: температура",
+          "list__hives": "Ульи: вес"
+        }
+      },
+      "pool": {
+        "title": "Бассейн",
+        "data": {
+          "pool__water_temperature": "Температура воды",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Свободный хлор",
+          "pool__salt": "Соль",
+          "pool__pump": "Насос",
+          "pool__heat_pump": "Тепловой насос",
+          "pool__electrolyser": "Электролизёр",
+          "pool__light": "Освещённость",
+          "pool__cover": "Покрытие",
+          "pool__robot": "Робот",
+          "pool__filtration_time": "Фильтрация сегодня",
+          "pool__filtration_target": "Цель фильтрации",
+          "pool__power": "Мощность",
+          "pool__energy": "Энергия"
+        }
+      },
+      "equipment": {
+        "title": "Оборудование",
+        "data": {
+          "list__mowers": "Газонокосилки",
+          "list__pumps": "Водяные насосы",
+          "tank__level": "Бак дождевой воды: уровень",
+          "tank__volume": "Бак дождевой воды: объём",
+          "list__lights": "Освещение",
+          "list__batteries": "Батареи"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Сделать",
+        "state_attributes": {
+          "alerts": {
+            "name": "Оповещения"
+          },
+          "tasks": {
+            "name": "Задачи"
+          },
+          "badge": {
+            "name": "Счётчик на боковой панели"
+          }
+        }
+      }
+    }
+  }
+}

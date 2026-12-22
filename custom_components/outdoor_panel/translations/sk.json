@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Outdoor Panel",
+        "description": "Pridá panel Vonku do bočného panela: záhrada, zvieratá, bazén a vybavenie. Všetko sa nájde podľa oblastí a názvov zariadení; entity si môžete vybrať sami v možnostiach."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Outdoor Panel je už nastavený."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vybrať entity",
+        "description": "Prázdne pole zachová to, čo panel nájde sám.",
+        "menu_options": {
+          "garden": "Záhrada, počasie",
+          "greenhouse": "Skleník, kompost",
+          "animals": "Zvieratá",
+          "pool": "Bazén",
+          "equipment": "Vybavenie"
+        }
+      },
+      "garden": {
+        "title": "Záhrada, počasie",
+        "data": {
+          "list__soil": "Vlhkosť pôdy",
+          "list__watering": "Polievanie",
+          "list__plants": "Rastliny",
+          "todo": "Zoznam úloh",
+          "garden__harvest": "Zber",
+          "weather": "Počasie",
+          "outside": "Vonkajšia teplota"
+        }
+      },
+      "greenhouse": {
+        "title": "Skleník, kompost",
+        "data": {
+          "greenhouse__temperature": "Skleník: teplota",
+          "greenhouse__humidity": "Skleník: vlhkosť",
+          "greenhouse__soil_moisture": "Skleník: vlhkosť pôdy",
+          "greenhouse__illuminance": "Skleník: svetlo",
+          "greenhouse__vent": "Skleník: vetracie okno",
+          "greenhouse__watering": "Skleník: polievanie",
+          "compost__temperature": "Kompost: jadro",
+          "compost__moisture": "Kompost: vlhkosť",
+          "compost__last_turned": "Kompost: naposledy prehádzaný",
+          "compost__started": "Kompost: začiatok"
+        }
+      },
+      "animals": {
+        "title": "Zvieratá",
+        "data": {
+          "coop__door": "Kurín: dvere",
+          "coop__eggs": "Kurín: vajcia dnes",
+          "coop__feed": "Kurín: krmivo",
+          "coop__water": "Kurín: voda",
+          "coop__temperature": "Kurín: teplota",
+          "list__hives": "Úle: hmotnosť"
+        }
+      },
+      "pool": {
+        "title": "Bazén",
+        "data": {
+          "pool__water_temperature": "Teplota vody",
+          "pool__ph": "pH",
+          "pool__orp": "ORP",
+          "pool__chlorine": "Voľný chlór",
+          "pool__salt": "Soľ",
+          "pool__pump": "Čerpadlo",
+          "pool__heat_pump": "Tepelné čerpadlo",
+          "pool__electrolyser": "Elektrolyzér",
+          "pool__light": "Svetlo",
+          "pool__cover": "Zakrytie",
+          "pool__robot": "Robot",
+          "pool__filtration_time": "Filtrácia dnes",
+          "pool__filtration_target": "Cieľ filtrácie",
+          "pool__power": "Výkon",
+          "pool__energy": "Energia"
+        }
+      },
+      "equipment": {
+        "title": "Vybavenie",
+        "data": {
+          "list__mowers": "Kosačky",
+          "list__pumps": "Vodné čerpadlá",
+          "tank__level": "Nádrž na dažďovú vodu: hladina",
+          "tank__volume": "Nádrž na dažďovú vodu: objem",
+          "list__lights": "Svetlá",
+          "list__batteries": "Batérie"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_do": {
+        "name": "Na urobenie",
+        "state_attributes": {
+          "alerts": {
+            "name": "Upozornenia"
+          },
+          "tasks": {
+            "name": "Úlohy"
+          },
+          "badge": {
+            "name": "Počítadlo v bočnom paneli"
+          }
+        }
+      }
+    }
+  }
+}
