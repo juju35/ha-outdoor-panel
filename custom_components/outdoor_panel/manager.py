@@ -94,6 +94,10 @@ class OutdoorManager:
         if self._untrack:
             self._untrack()
 
+    async def async_flush(self) -> None:
+        """Write what waits to be written: read again after a reload, and not written after a removal."""
+        await self._store.async_save(self._data)
+
     @callback
     def _rescan_soon(self, _: Event) -> None:
         self._scan.async_schedule_call()

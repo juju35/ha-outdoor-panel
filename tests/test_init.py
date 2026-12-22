@@ -185,3 +185,15 @@ def test_low_of_the_night():
     ]
     assert OutdoorManager._night_low(daily, "daily", now, "°C") == -1
     assert OutdoorManager._night_low([], "daily", now, "°C") is None
+
+
+async def test_what_was_just_put_aside_survives_a_reload(hass: HomeAssistant, hass_storage):
+    entry = await _setup(hass)
+    await entry.runtime_data.async_put_aside("compost_turn", 24)
+    turned = entry.runtime_data.turned
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert turned
+    assert entry.runtime_data.turned == turned
+    await hass.config_entries.async_remove(entry.entry_id)
+    assert f"{DOMAIN}.{entry.entry_id}" not in hass_storage
