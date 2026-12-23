@@ -267,7 +267,7 @@ The panel is made of ES modules in `src/outdoor-panel/` (the drawings in `art-*.
 
 1. Set the version in `custom_components/outdoor_panel/manifest.json`, `custom_components/outdoor_panel/const.py`, `src/outdoor-panel/core.js` (`OUTDOOR_PANEL_VERSION`), `package.json` and `package-lock.json` (`npm install`)
 2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-outdoor-panel/blob/main/CHANGELOG.md)
-3. Merge a `feat` or `fix` pull request: the **Release** workflow builds `outdoor_panel.zip`, creates the tag and the GitHub release with the changelog sections as notes
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it builds `outdoor_panel.zip`, creates the tag and the GitHub release with the changelog sections as notes
 
 ## Translations
 
