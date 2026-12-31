@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/custom_components/outdoor_panel/brand/icon.png" alt="Outdoor Panel" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-outdoor-panel">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 <p align="center">
   <a href="https://www.husqvarna.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/husqvarna.png" alt="Husqvarna Automower" height="48"></a>&nbsp;&nbsp;
   <a href="https://www.worx.com"><img src="https://raw.githubusercontent.com/juju35/ha-outdoor-panel/main/images/landroid.png" alt="Landroid Cloud" height="48"></a>&nbsp;&nbsp;
